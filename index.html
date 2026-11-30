@@ -23,6 +23,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1514;--surface:#172120;--ink:#E7EEEC;--muted:#A3B1AE;--faint:#8A9894;--line:#2A3634;--accent:#4FB3A8;--accent-ink:#7CCFC5;--accent-soft:#1D3431;--on-accent:#0B1716;--up:#7BCB92;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0F1514;--surface:#172120;--ink:#E7EEEC;--muted:#A3B1AE;--faint:#8A9894;--line:#2A3634;--accent:#4FB3A8;--accent-ink:#7CCFC5;--accent-soft:#1D3431;--on-accent:#0B1716;--up:#7BCB92;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1120px;margin:0 auto;padding-block:36px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -75,11 +76,8 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .b:disabled{opacity:.45;cursor:not-allowed}
 .b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .link{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
-.jump{display:none!important}
-@media (max-width:900px){.jump{display:inline-flex!important}}
 /* result */
 .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:16px}
-@media (max-width:900px){.side{position:static}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
 .panel h2{font-size:19px}
 .tshape{display:grid;justify-items:center;gap:4px}
@@ -112,8 +110,6 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .inapp{font-size:13.5px;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
 textarea.post{font:inherit;font-size:14px;width:100%;min-height:150px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface);color:var(--ink)}
 /* next steps */
-.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-@media (max-width:760px){.next{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;align-content:start}
 .card h2{font-size:21px}
 .card h3{font-size:15px;margin-top:4px;display:flex;align-items:center;gap:8px}
@@ -144,15 +140,54 @@ footer .who a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 footer .who a:hover{color:var(--accent-ink)}
 footer .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:15px}
 footer .who i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+/* live T, result, next steps (v2 layout) */
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 32px);overflow:auto}
+.side .bar .cell{min-height:92px}
+.side .stem .cell{min-height:40px}
+.prog{font-size:14.5px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:8px;padding:9px 12px}
+@media (max-width:900px){.side{display:none}}
+.after{max-width:860px;margin:28px auto 0;display:grid;gap:18px}
+.result{gap:14px}
+.t2{display:grid;gap:8px}
+.rbody{display:grid;gap:14px}
+@media (min-width:901px){.result{grid-template-columns:340px minmax(0,1fr);column-gap:24px;align-items:start}.result>h2{grid-column:1/-1}.t2{grid-row:2/5}}
+.save{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.next .part{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.next .part:first-of-type{border-top:0;padding-top:0}
+.next .ph{font-size:18px;color:var(--accent-ink)}
+.next h4{font-size:15px;margin:4px 0 0;display:flex;align-items:center;gap:8px}
+details.more summary{cursor:pointer;display:grid;gap:2px;list-style:none;font-size:19px;font-weight:700;padding-right:28px;position:relative}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";position:absolute;right:0;top:0;font-size:24px;line-height:1;color:var(--accent-ink)}
+details.more[open] summary::after{content:"\2212"}
+details.more summary .small{font-weight:400}
+details.more .rules{grid-template-columns:minmax(0,1fr);gap:0;margin-top:6px}
+details.more .rule{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;background:none}
+.mini{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:8px 12px;box-shadow:0 8px 24px rgba(0,0,0,.16);color:var(--ink);text-decoration:none}
+.mini[hidden]{display:none}
+@media (min-width:901px){.mini{display:none!important}}
+.mt{display:grid;justify-items:center;gap:2px;width:84px;flex:none}
+.mt .mb{display:flex;gap:2px;width:100%}
+.mt .mb i{flex:1;height:12px}
+.mt .ms{display:grid;gap:2px;width:40%}
+.mt .ms i{height:8px}
+.mt i{border-radius:2px;border:1px dashed var(--faint)}
+.mt i.l1{background:color-mix(in srgb,var(--accent) 45%,var(--surface));border:0}
+.mt i.l2{background:var(--accent);border:0}
+.mtxt{flex:1;font-size:14px;font-weight:600;line-height:1.3}
+.mgo{font-size:13.5px;font-weight:600;color:var(--accent-ink);white-space:nowrap}
+body.has-mini{padding-bottom:96px}
 .printonly{display:none}
 @media print{
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--surface:#fff;--ink:#111827;--muted:#4B5563;--faint:#6B7280;--line:#D5DCDA;--accent:#0F6E66;--accent-ink:#0B544E;--accent-soft:#E3ECEA;--on-accent:#fff;color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.info,.tip,.status{display:none!important}
+header .lede,header .small,.steps,.side,.mini,.btns,.export,.save,details.more,.note,.info,.tip,.status{display:none!important}
+.t2{display:grid!important}
+.after{max-width:none;margin-top:10px}
 .printonly{display:block!important}
-.layout{display:block;margin-top:10px}.side{position:static}
-.panel,.card{break-inside:avoid}
-.next{grid-template-columns:1fr 1fr;margin-top:14px}
+.layout{display:none}
+.result,.next .part{break-inside:avoid}
 .wrap{padding:0}
 }
 @media (prefers-reduced-motion:no-preference){.cell,.fill{transition:all .25s ease}}
@@ -188,21 +223,31 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
         <div class="step-h"><h2 id="h3s"><span>3</span>Your breadth</h2><button class="info" type="button" data-tip="Breadth means you know enough about the areas around you to understand the problem and talk to the people involved." aria-label="What breadth means">i</button></div>
         <div class="badge-row"><p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level.</p><button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Asked for in every role type: every type of GRC role we studied asks for it. Where we found few job ads at your level, the labels use all levels." aria-label="What the labels mean">i</button></div>
         <div id="breadthQs"></div>
-        <div class="btns"><a class="b solid jump" href="#result">See my result</a><button class="b" id="clearBtn" type="button">Clear my answers</button></div>
+        <div class="btns"><a class="b solid" href="#result">See my result</a><button class="b" id="clearBtn" type="button">Clear my answers</button></div>
       </section>
     </div>
 
-    <aside class="side" id="result" aria-label="Your T">
+    <aside class="side" id="live" aria-label="Your T so far">
       <div class="panel">
         <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when none of your depth answers is &quot;I need help with it&quot; and at least one is &quot;I can guide others in it&quot;. Breadth counts as strong when none of the essential areas, or the areas asked for in every role type, is &quot;Not yet&quot;, and at least half of your breadth answers are the top answer. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
         <p class="small" id="tSub"></p>
         <div class="tshape" id="tshape"></div>
         <div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div>
         <div class="meters" id="meters"></div>
-        <div class="shape" id="shape"></div>
-        <div class="cmp" id="cmp" hidden></div>
+        <p class="prog" id="prog"></p>
       </div>
-      <div class="panel save">
+    </aside>
+  </div>
+
+  <a class="mini" id="mini" href="#result" hidden aria-label="See your result"><span class="mt" id="miniT"></span><span class="mtxt" id="miniTxt"></span><span class="mgo">See result</span></a>
+
+  <div class="after">
+    <section class="card result" id="result" aria-labelledby="rh">
+      <h2 id="rh">Your result</h2>
+      <div class="t2"><p class="small" id="tSub2"></p><div class="tshape" id="tshape2"></div><div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div></div>
+      <div class="shape" id="shape"></div>
+      <div class="cmp" id="cmp" hidden></div>
+      <div class="save">
         <div class="save-h">Keep or share your result<button class="info" type="button" data-tip="Your result is saved only on this device, with today's date. Come back in a few months, answer again, and you will see what grew. Printing and saving give you a report with your T, your shape and your next steps." aria-label="About saving">i</button></div>
         <p class="inapp" id="inapp" hidden>You are in the LinkedIn app. To print or save the image, tap the three dots at the top and choose Open in browser. Copying the post works here.</p>
         <div class="btns">
@@ -215,32 +260,32 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
         <textarea class="post" id="postArea" aria-label="Your LinkedIn post" hidden readonly></textarea>
         <div class="export" id="export" hidden><img id="tImg" alt="Your T as an image"><p class="small">Press and hold the image, or right-click it, to save.</p></div>
       </div>
-    </aside>
-  </div>
-
-  <div class="next">
-    <section class="card" aria-labelledby="dn">
-      <h2 id="dn">Next for your depth</h2>
-      <p id="depthIntro"></p>
-      <h3>Frameworks employers name for this area</h3>
-      <div class="chips" id="fws"></div>
-      <p>Also learn the local regulations that apply where you work.</p>
-      <h3 id="certsH">Certificates</h3>
-      <p id="certs"></p>
-      <h3>Practise a difficult case<button class="info" type="button" data-tip="This case is made up for practice. Work through it, then make it harder: the owner says no, the deadline comes forward, half the evidence is missing. Never use real data from an employer or client." aria-label="About the practice case">i</button></h3>
-      <p id="scen"></p>
     </section>
-    <section class="card" aria-labelledby="bn">
-      <h2 id="bn">Next for your breadth</h2>
-      <p>Breadth grows through the work around you. Start with the areas employers ask for most. Do these regularly for a year and you will see the difference.</p>
-      <ol id="habits"></ol>
-      <h3>As you grow</h3>
-      <p id="grow"></p>
-    </section>
-  </div>
 
-  <section class="more" aria-labelledby="rd">
-    <div class="head"><h2 id="rd">Read a job ad like an employer</h2><button class="info" type="button" data-tip="Before you choose your area, read a few job ads for the job you want. These points come from reading GRC job ads closely." aria-label="About these tips">i</button></div>
+    <section class="card next" aria-labelledby="nx">
+      <h2 id="nx">What to do next</h2>
+      <div class="part">
+        <h3 class="ph">For your depth</h3>
+        <p id="depthIntro"></p>
+        <h4>Frameworks employers name for this area</h4>
+        <div class="chips" id="fws"></div>
+        <p>Also learn the local regulations that apply where you work.</p>
+        <h4 id="certsH">Certificates</h4>
+        <p id="certs"></p>
+        <h4>Practise a difficult case<button class="info" type="button" data-tip="This case is made up for practice. Work through it, then make it harder: the owner says no, the deadline comes forward, half the evidence is missing. Never use real data from an employer or client." aria-label="About the practice case">i</button></h4>
+        <p id="scen"></p>
+      </div>
+      <div class="part">
+        <h3 class="ph">For your breadth</h3>
+        <p>Breadth grows through the work around you. Start with the areas employers ask for most. Do these regularly for a year and you will see the difference.</p>
+        <ol id="habits"></ol>
+        <h4>As you grow</h4>
+        <p id="grow"></p>
+      </div>
+    </section>
+
+    <details class="card more">
+      <summary><span>Read a job ad like an employer</span><span class="small">Six things to check before you apply</span></summary>
     <div class="rules">
       <div class="rule"><h3>Look at the words they use</h3><p>Words like "deep", "strong" or "proven" usually mean they want depth. "Working knowledge" or "familiarity" usually means the basics are enough.</p></div>
       <div class="rule"><h3>An "or" list asks for one item</h3><p>"SOC 2, ISO 27001, FedRAMP, CMMC, or GDPR" asks for one of the five, not all five.</p></div>
@@ -249,7 +294,8 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
       <div class="rule"><h3>Communication is in every role</h3><p>Every type of GRC role we studied asked for clear communication and work with other teams.</p></div>
       <div class="rule"><h3>Check the other conditions</h3><p>Experience in a sector, security clearance and language are often listed apart from the skills.</p></div>
     </div>
-  </section>
+    </details>
+  </div>
 
   <p class="small basis">Based on research into GRC job ads published between June and November 2026, across North America, the UK and Europe, the Gulf, India and Asia-Pacific. This is a first version, and the ratings will be updated as more job ads are read. No employer or job ad is named. The questions, shape descriptions, practice cases and habits are our own guidance.</p>
   <footer><span class="who"><i></i><a href="https://www.linkedin.com/in/harichand/" target="_blank" rel="noopener">Hari Chand</a></span><span>Draw Your T for GRC</span></footer>
@@ -536,7 +582,11 @@ function renderResult(){
   const c=current(),f=role(st.fam);
   const cell=x=>{const v=rv(x.id);return `<div class="cell ${!has(x.id)?"un":v?"l"+v:""}" title="${esc(x.nm)}">${esc(x.short||x.nm)}</div>`};
   $("tSub").textContent=f.nm+" · "+LEVELS[st.level];
-  $("tshape").innerHTML=`<div class="tlab"><span>Breadth</span></div><div class="bar">${c.br.map(cell).join("")}</div><div class="stem">${c.depth.map(cell).join("")}</div><div class="tlab" style="justify-content:center"><span>Depth</span></div>`;
+  const tH=`<div class="tlab"><span>Breadth</span></div><div class="bar">${c.br.map(cell).join("")}</div><div class="stem">${c.depth.map(cell).join("")}</div><div class="tlab" style="justify-content:center"><span>Depth</span></div>`;
+  $("tshape").innerHTML=tH;$("tshape2").innerHTML=tH;$("tSub2").textContent=$("tSub").textContent;
+  const mc=x=>`<i class="${!has(x.id)?"":rv(x.id)?"l"+rv(x.id):""}"></i>`;
+  $("miniT").innerHTML=`<span class="mb">${c.br.map(mc).join("")}</span><span class="ms">${c.depth.map(mc).join("")}</span>`;
+  const pg=c.full?"Your shape: "+c.shape[0]:c.done+" of "+c.qs.length+" answered";$("prog").textContent=pg;$("miniTxt").textContent=pg;
   $("meters").innerHTML=[["Depth",c.dp],["Breadth",c.bp]].map(([n,p])=>`<div class="meter"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.round(p*100)}%"></div></div></div>`).join("");
   $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
   ["keepBtn","postBtn","printBtn","imgBtn"].forEach(id=>$(id).disabled=!c.full);
@@ -604,6 +654,12 @@ $("postBtn").addEventListener("click",()=>{
   try{navigator.clipboard.writeText(t).then(()=>{ta.value=t;ta.hidden=false;$("status").textContent="Copied. Paste it into a LinkedIn post, and add your image if you saved one.";},()=>show("Select the text below and copy it."));}catch(e){show("Select the text below and copy it.");}
 });
 if(/LinkedInApp/i.test(navigator.userAgent))$("inapp").hidden=false;
+if("IntersectionObserver" in window){
+  let inSteps=false,inRes=false;
+  const upd=()=>{const on=inSteps&&!inRes;$("mini").hidden=!on;document.body.classList.toggle("has-mini",on);};
+  new IntersectionObserver(es=>{es.forEach(en=>{if(en.target.id==="result")inRes=en.isIntersecting;else inSteps=en.isIntersecting;});upd();},{threshold:0}).observe(document.querySelector(".steps"));
+  new IntersectionObserver(es=>{inRes=es[0].isIntersecting;upd();},{threshold:0.05}).observe($("result"));
+}
 all();
 
 }

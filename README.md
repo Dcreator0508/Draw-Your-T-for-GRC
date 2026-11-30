@@ -1,4 +1,4 @@
-# Draw Your T
+# Draw Your T for GRC
 
 A free, simple self-check for GRC professionals.
 
@@ -10,7 +10,7 @@ No one in GRC knows everything. Aim for a T shape instead: one area you know wel
 2. You answer a few questions about your depth and your breadth.
 3. You see your T, your shape today, and what to do next.
 
-The breadth areas, and how much each one is needed at your level, come from reading GRC job ads line by line. Where we found only a few job ads, the tool says so.
+The breadth areas, and how much each one is needed at your level, come from research into GRC job ads. Where we found only a few job ads, the tool says so.
 
 ## Private by default
 
@@ -19,9 +19,5 @@ Everything runs in your browser. Nothing you enter leaves your device. Your save
 ## Use it
 
 Open https://dcreator0508.github.io/Draw-Your-T-for-GRC/ or download `index.html` and open it in any browser.
-
-## Part of a series
-
-Built alongside the series "Why GRC hiring got hard" by Hari Chand.
 
 This is a guide, not a test.

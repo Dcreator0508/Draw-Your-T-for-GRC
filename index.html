@@ -194,7 +194,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
 
     <aside class="side" id="result" aria-label="Your T">
       <div class="panel">
-        <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when your depth answers are, on average, &quot;I can do it on my own&quot; or higher. Breadth counts as strong when your breadth answers are, on average, the middle answer or higher. Essential areas count more than useful ones. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
+        <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when none of your depth answers is &quot;I need help with it&quot; and at least one is &quot;I can guide others in it&quot;. Breadth counts as strong when none of the essential areas, or the areas asked for in every role type, is &quot;Not yet&quot;, and at least half of your breadth answers are the top answer. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
         <p class="small" id="tSub"></p>
         <div class="tshape" id="tshape"></div>
         <div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div>
@@ -523,11 +523,13 @@ function renderQs(){
 }
 const W=x=>x.imp?IMP[x.imp][1]:1;
 const pct=(a,s)=>{const r=(s||st).r;let t=0,m=0;a.forEach(x=>{t+=W(x)*(r[x.id]||0);m+=W(x)*2;});return m?t/m:0;};
-const shapeKey=(dp,bp)=>{const d=dp>=.5,b=bp>=.5;return d&&b?"t":d?"deep":b?"broad":"form"};
+const deepOK=a=>a.every(x=>rv(x.id)>=1)&&a.some(x=>rv(x.id)===2);
+const broadOK=a=>a.filter(x=>x.imp==="E"||x.imp==="S").every(x=>rv(x.id)>=1)&&a.filter(x=>rv(x.id)===2).length*2>=a.length;
+const shapeKey=(d,b)=>d&&b?"t":d?"deep":b?"broad":"form";
 function current(){
   const {depth,br}=lists(),qs=depth.concat(br),done=qs.filter(x=>has(x.id)).length;
   const dp=pct(depth),bp=pct(br);
-  return {depth,br,qs,done,full:done===qs.length,dp,bp,shape:SHAPES[shapeKey(dp,bp)]};
+  return {depth,br,qs,done,full:done===qs.length,dp,bp,deep:deepOK(depth),shape:SHAPES[shapeKey(deepOK(depth),broadOK(br))]};
 }
 function lowHabits(br){return br.map((x,i)=>({x,i,v:rv(x.id)})).filter(o=>has(o.x.id)&&o.v<2).sort((a,b)=>W(b.x)-W(a.x)||a.v-b.v||a.i-b.i).slice(0,3);}
 function renderResult(){
@@ -539,7 +541,7 @@ function renderResult(){
   $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
   ["keepBtn","postBtn","printBtn","imgBtn"].forEach(id=>$(id).disabled=!c.full);
   $("export").hidden=true;$("postArea").hidden=true;
-  $("depthIntro").textContent=c.dp>=.5?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
+  $("depthIntro").textContent=c.full&&c.deep?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
   $("fws").innerHTML=f.fwNote?`<p>${esc(f.fwNote)}</p>`:f.fws.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("certs").textContent=f.certs;
   $("scen").textContent=f.scen;

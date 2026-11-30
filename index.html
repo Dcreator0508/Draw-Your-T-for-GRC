@@ -164,7 +164,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
     <h1>Draw Your T for GRC</h1>
     <p class="lede">No one in GRC knows everything. Aim for a T shape instead: one area you know well enough to answer the difficult questions, and enough knowledge of the areas around it to understand the problem and talk to the people involved.</p>
     <p class="lede">Pick your area and your experience level, and answer a few short questions. You will see your T, how much employers ask for each skill at your level, and what to work on next.</p>
-    <p class="small">Built from research into GRC job ads, not opinion. It takes about three minutes, and nothing you enter leaves your device.</p>
+    <p class="small">The skills and labels are built from research into GRC job ads. It takes about three minutes, and nothing you enter leaves your device.</p>
     <p class="printonly kicker" id="printDate"></p>
   </header>
 
@@ -225,7 +225,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
       <h3>Frameworks employers name for this area</h3>
       <div class="chips" id="fws"></div>
       <p>Also learn the local regulations that apply where you work.</p>
-      <h3>Certificates</h3>
+      <h3 id="certsH">Certificates</h3>
       <p id="certs"></p>
       <h3>Practise a difficult case<button class="info" type="button" data-tip="This case is made up for practice. Work through it, then make it harder: the owner says no, the deadline comes forward, half the evidence is missing. Never use real data from an employer or client." aria-label="About the practice case">i</button></h3>
       <p id="scen"></p>
@@ -242,7 +242,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
   <section class="more" aria-labelledby="rd">
     <div class="head"><h2 id="rd">Read a job ad like an employer</h2><button class="info" type="button" data-tip="Before you choose your area, read a few job ads for the job you want. These points come from reading GRC job ads closely." aria-label="About these tips">i</button></div>
     <div class="rules">
-      <div class="rule"><h3>Look at the words they use</h3><p>"Deep", "strong" or "proven" means they want depth. "Working knowledge" or "familiarity" means the basics are enough.</p></div>
+      <div class="rule"><h3>Look at the words they use</h3><p>Words like "deep", "strong" or "proven" usually mean they want depth. "Working knowledge" or "familiarity" usually means the basics are enough.</p></div>
       <div class="rule"><h3>An "or" list asks for one item</h3><p>"SOC 2, ISO 27001, FedRAMP, CMMC, or GDPR" asks for one of the five, not all five.</p></div>
       <div class="rule"><h3>Duties are not always requirements</h3><p>A framework listed only under "what you will do" is part of the job. It is not always a condition for getting it.</p></div>
       <div class="rule"><h3>Certificates depend on the role</h3><p>Some roles, such as GRC platforms and technology risk, often list a certificate as required. Others list one as preferred, or not at all.</p></div>
@@ -321,7 +321,7 @@ const F={
       ["board","Board and executive reporting","Board",{E:null,M:"U",L:null},"U",H.board,1]],
   fws:["Technology risk frameworks","Risk appetite","APRA CPS 230 and CPS 234 (Australia)"],certs:"CISA, CISSP and CRISC were named in some of these job ads, and where named, as required.",
   scen:"The regulator asks why a new cloud outsourcing arrangement was not reported to them. What happened, what do you report, and which control was missing?",
-  grow:"Senior job ads add AI and data risk, and board reporting.",flag:"Most job ads we found for this role were in Australia, where resilience rules are strong."},
+  grow:"Senior job ads add AI and data risk, and board reporting.",flag:"Most job ads we found for this role were in Australia, where the APRA CPS 230 resilience rule applies."},
  risk:{nm:"Enterprise and operational risk",about:"Finding, rating and reporting risks across the organization, and tracking what is done about them.",
   core:["Risk and control self-assessments","Key risk indicators and loss events","Testing controls and managing issues","Keeping risk registers"],
   br:[["report","Management, committee and board reporting","Reporting",{E:"E",M:"E",L:null},"I",H.board,1],
@@ -379,7 +379,7 @@ const F={
       ["aidev","AI-assisted development","AI coding",{E:null,M:null,L:null},"I","Use an AI coding tool to build one small compliance check, then review every line it wrote.",1],
       ["grc","Traditional GRC work (audits, policies, risk register)","GRC basics",{E:null,M:null,L:null},"I",H.audit],
       ["sql","SQL and data queries","SQL",{E:null,M:null,L:null},"U","Write five SQL queries on your own control data, and check one result by hand.",1]],
-  fws:[],fwNote:"The job ads asked for at least one compliance framework, without one standing out.",certs:"This research did not measure certificates for this role. Scripting was named in every GRC engineering job ad we read.",
+  fws:[],fwNote:"The job ads asked for at least one compliance framework.",certs:"This research did not measure certificates for this role.",
   scen:"The auditor no longer accepts screenshots as evidence of multi-factor login. Design an automated check that proves it all the time, and decide what happens when it fails.",
   grow:"Entry job ads mix light scripting with classic GRC work. Lead ads add infrastructure as code, CI/CD, AI-assisted tools and managing a team.",flag:"We found only a few job ads for this role, so treat this as a rough guide."},
  tprm:{nm:"Third-party risk",about:"Checking the risk that vendors and suppliers bring, before and after the contract.",
@@ -402,8 +402,8 @@ const F={
       ["audit","Supporting audits and regulatory reviews","Audits",{E:null,M:"U",L:null},"I",H.audit,1]],
   fws:["ISO 22301","DORA","Local rules, for example NCEMA 7000 in the UAE"],certs:"This research did not measure certificates for this role.",
   scen:"The payment service was down for six hours. The impact analysis said two hours was the limit. Did the plan fail, the test, or the analysis itself?",
-  grow:"At mid level, third-party risk is part of almost every resilience job. Lead job ads add crisis communication and advising senior leaders.",flag:"We found only a few job ads for this role, mostly in the UK."},
- aud:{nm:"IT audit",about:"Testing IT controls and reporting findings, often for financial audits such as SOX.",
+  grow:"At mid level, third-party risk is part of almost every resilience job. The lead job ad we found adds crisis communication and advising senior leaders.",flag:"We found only a few job ads for this role, mostly in the UK."},
+ aud:{nm:"IT audit",about:"Testing IT controls and reporting findings, sometimes alongside financial audits such as SOX.",
   core:["Testing IT general and application controls","Risk-based audit planning","Audit reporting"],
   br:[["sox","Financial audit and SOX","SOX",{E:null,M:null,L:null},"U",H.sox],
       ["tech","Cloud and AI basics","Cloud, AI",{E:null,M:null,L:null},"U",H.cloud],
@@ -543,7 +543,7 @@ function renderResult(){
   $("export").hidden=true;$("postArea").hidden=true;
   $("depthIntro").textContent=c.full&&c.deep?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
   $("fws").innerHTML=f.fwNote?`<p>${esc(f.fwNote)}</p>`:f.fws.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
-  $("certs").textContent=f.certs;
+  const noCert=f.certs==="This research did not measure certificates for this role.";$("certs").textContent=noCert?"":f.certs;$("certs").hidden=noCert;$("certsH").hidden=noCert;
   $("scen").textContent=f.scen;
   $("grow").textContent=f.grow;
   const low=lowHabits(c.br);
@@ -569,7 +569,7 @@ function keep(msg){
 function postText(){
   const c=current(),f=role(st.fam),low=lowHabits(c.br);
   const nm=n=>{n=n.replace(/\s*\([^)]*\)\s*$/,"");return /^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n;};
-  return `I drew my GRC T today.\n\nMy shape: ${c.shape[0]}.\nThe area I am going deep in: ${f.nm}.\n${low.length?"The breadth I am building next: "+nm(low[0].x.nm)+".\n":""}\nNo one in GRC knows everything. One deep area and enough breadth around it is a better goal.${TOOL_URL?"\n\nDraw yours: "+TOOL_URL:""}\n\n#GRC #TShapedSkills #CareerGrowth`;
+  return `${c.shape[0]==="Still forming"?"I drew my GRC T today and picked my next skill to build.\n\n":"I drew my GRC T today.\n\nMy shape: "+c.shape[0]+".\n"}The area I am going deep in: ${f.nm}.\n${low.length?"The breadth I am building next: "+nm(low[0].x.nm)+".\n":""}\nNo one in GRC knows everything. One deep area and enough breadth around it is a better goal.${TOOL_URL?"\n\nDraw yours: "+TOOL_URL:""}\n\n#GRC #TShapedSkills #CareerGrowth`;
 }
 function wrap(ctx,t,x,y,w,lh){const ws=t.split(" ");let l="",ls=[];ws.forEach(word=>{const k=l?l+" "+word:word;if(ctx.measureText(k).width>w&&l){ls.push(l);l=word;}else l=k;});if(l)ls.push(l);ls.forEach((q,i)=>ctx.fillText(q,x,y+i*lh));return ls.length}
 function bx(ctx,x,y,w,h,v){const f=["#FFFFFF","#9FC6C1","#0F6E66"];ctx.fillStyle=f[v];ctx.beginPath();ctx.roundRect(x,y,w,h,8);ctx.fill();if(!v){ctx.setLineDash([6,5]);ctx.strokeStyle="#B9C6C2";ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}return v===2?"#FFFFFF":"#111827"}

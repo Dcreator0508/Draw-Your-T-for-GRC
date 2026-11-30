@@ -173,7 +173,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
         <p class="hint">Choose the area you want to be known for in your next job. Tap <b>i</b> to see what an area covers.</p>
         <div class="fams" id="fams" role="group" aria-label="Areas"></div>
         <p class="flag" id="famFlag" hidden></p>
-        <div><p class="lbl" id="lvlLbl">Your experience level</p><div class="opts levels" id="levels" role="radiogroup" aria-labelledby="lvlLbl"></div></div>
+        <div><p class="lbl" id="lvlLbl">Your experience level</p><div class="opts levels" id="levels" role="radiogroup" aria-labelledby="lvlLbl"></div><p class="flag" id="lvlNote" hidden></p></div>
       </section>
 
       <section class="step" aria-labelledby="h2s">
@@ -185,7 +185,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
 
       <section class="step" aria-labelledby="h3s">
         <div class="step-h"><h2 id="h3s"><span>3</span>Your breadth</h2><button class="info" type="button" data-tip="Breadth means you know enough about the areas around you to understand the problem and talk to the people involved." aria-label="What breadth means">i</button></div>
-        <div class="badge-row"><p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level.</p><button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Needed in every role: all GRC roles ask for it. Where we found few job ads at your level, the label is based on all levels." aria-label="What the labels mean">i</button></div>
+        <div class="badge-row"><p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level.</p><button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Asked for in every role type: every type of GRC role we studied asks for it. Where we found few job ads at your level, the labels use all levels." aria-label="What the labels mean">i</button></div>
         <div id="breadthQs"></div>
         <div class="btns"><a class="b solid jump" href="#result">See my result</a><button class="b" id="clearBtn" type="button">Clear my answers</button><button class="b" id="exampleBtn" type="button">Show the example</button></div>
       </section>
@@ -193,7 +193,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
 
     <aside class="side" id="result" aria-label="Your T">
       <div class="panel">
-        <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when most of your depth answers are &quot;I can do it on my own&quot; or &quot;I can guide others in it&quot;. Breadth counts as strong when most of your breadth answers are at the middle answer or higher, with the essential areas counting more than the useful ones. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
+        <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when your depth answers are, on average, &quot;I can do it on my own&quot; or higher. Breadth counts as strong when your breadth answers are, on average, the middle answer or higher. Essential areas count more than useful ones. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
         <p class="small" id="tSub"></p>
         <div class="tshape" id="tshape"></div>
         <div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div>
@@ -239,18 +239,18 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
   </div>
 
   <section class="more" aria-labelledby="rd">
-    <div class="head"><h2 id="rd">Read a job ad like an employer</h2><button class="info" type="button" data-tip="Before you choose your area, read a few job ads for the job you want. These points come from reading full job ads line by line." aria-label="About these tips">i</button></div>
+    <div class="head"><h2 id="rd">Read a job ad like an employer</h2><button class="info" type="button" data-tip="Before you choose your area, read a few job ads for the job you want. These points come from reading GRC job ads closely." aria-label="About these tips">i</button></div>
     <div class="rules">
       <div class="rule"><h3>Look at the words they use</h3><p>"Deep", "strong" or "proven" means they want depth. "Working knowledge" or "familiarity" means the basics are enough.</p></div>
       <div class="rule"><h3>An "or" list asks for one item</h3><p>"SOC 2, ISO 27001, FedRAMP, CMMC, or GDPR" asks for one of the five, not all five.</p></div>
-      <div class="rule"><h3>Duties are not requirements</h3><p>Frameworks listed only under "what you will do" are often learned on the job.</p></div>
-      <div class="rule"><h3>Certificates are usually optional</h3><p>Fewer than a third of job ads named a certificate, and very few said one was required.</p></div>
-      <div class="rule"><h3>Communication is never optional</h3><p>It was required in most of the full job ads we read, and never listed as optional.</p></div>
-      <div class="rule"><h3>Check the other conditions</h3><p>Experience in a sector, security clearance, nationality and language are often listed apart from the skills.</p></div>
+      <div class="rule"><h3>Duties are not always requirements</h3><p>A framework listed only under "what you will do" is part of the job. It is not always a condition for getting it.</p></div>
+      <div class="rule"><h3>Certificates depend on the role</h3><p>Some roles, such as GRC platforms and technology risk, often list a certificate as required. Others list one as preferred, or not at all.</p></div>
+      <div class="rule"><h3>Communication is in every role</h3><p>Every type of GRC role we studied asked for clear communication and work with other teams.</p></div>
+      <div class="rule"><h3>Check the other conditions</h3><p>Experience in a sector, security clearance and language are often listed apart from the skills.</p></div>
     </div>
   </section>
 
-  <p class="small basis">Based on research into GRC job ads from companies in North America, the UK and Europe, the Middle East and the Gulf, India and Asia-Pacific, published between May and November 2026. The questions, shape descriptions, practice cases and habits are our own guidance. Employer names and salaries are not included.</p>
+  <p class="small basis">Based on research into GRC job ads published between June and November 2026, across North America, the UK and Europe, the Gulf, India and Asia-Pacific. This is a first version, and the ratings will be updated as more job ads are read. No employer or job ad is named. The questions, shape descriptions, practice cases and habits are our own guidance.</p>
   <footer><span class="who"><i></i>Hari Chand</span><span>Draw Your T · From the series Why GRC hiring got hard</span></footer>
 </div>
 
@@ -287,26 +287,26 @@ const F={
       ["priv","Privacy and data protection","Privacy",{E:"I",M:"U",L:null},"I",H.priv],
       ["tools","GRC platforms and tools","GRC tools",{E:"R",M:"U",L:null},"U",H.tools],
       ["auto","Automation and AI in GRC work","Automation",{E:"R",M:"U",L:null},"R","Automate one repetitive GRC task, such as an evidence reminder or a report, with a simple script or an AI tool.",1]],
-  fws:["ISO 27001","SOC 2","NIST CSF"],certs:"Across all the job ads, CISSP, CISM and ISO 27001 Lead Auditor or Implementer were named most, mostly as preferred, not required.",
+  fws:["ISO 27001","SOC 2","NIST"],certs:"This research did not measure certificates for this role.",
   scen:"Your ISO 27001 audit is in three weeks. Access review evidence is missing for two systems, and the system owner is on leave. What do you do first, and what do you tell the auditor?",
   grow:"At mid level, job ads add GRC tools, third-party reviews and some automation. For lead roles, see GRC leadership.",flag:""},
  cloud:{nm:"Cloud security compliance",about:"Keeping cloud systems compliant, for example under FedRAMP or NIST 800-53, with documentation and continuous monitoring.",
-  core:["FedRAMP or NIST 800-53 compliance","Security documentation and continuous monitoring","Cloud platform security (AWS, Azure or similar)"],
+  core:["FedRAMP or NIST 800-53 compliance","Security documentation and continuous monitoring","Cloud platform security"],
   br:[["vuln","Vulnerability management and scan results","Vulnerabilities",{E:null,M:"I",L:null},"I","Read last month's vulnerability scan report for one system, and follow one critical finding until it is fixed."],
       ["devsec","Software development and DevSecOps (for example Kubernetes, infrastructure as code)","DevSecOps",{E:null,M:"I",L:null},"I","Ask an engineer to walk you through one deployment pipeline, and note where security checks happen."],
       ["logs","Logging and security monitoring","Monitoring",{E:null,M:"I",L:null},"I","Sit with the security operations team for an hour and see how alerts are raised and handled."],
       ["iam","Identity and access management","Access",{E:null,M:"U",L:null},"U","Review one access list with its owner, and note who should no longer have access and why."],
       ["prog","Programme management and executive reporting","Programmes",{E:null,M:"R",L:null},"U",H.proj,1]],
-  fws:["FedRAMP","NIST 800-53"],certs:"Our research did not find a clear certificate pattern for this role.",
+  fws:["FedRAMP","NIST 800-53"],certs:"This research did not measure certificates for this role.",
   scen:"A scan finds a critical vulnerability in a cloud system that is in your compliance scope, and the monthly report is due next week. What do you do first, and what goes in the report?",
-  grow:"Mid-level job ads are hands-on: scans, logging and access. Lead ads add programme management and executive reporting.",flag:"Most job ads we found for this role were FedRAMP roles in North America."},
+  grow:"Mid-level job ads are hands-on: scans, logging and access. The lead job ad we found adds programme management and executive reporting.",flag:"All the job ads we found for this role were FedRAMP roles in North America."},
  itgov:{nm:"IT governance",about:"How IT is directed and controlled: IT policies, IT decisions and IT controls.",
   core:["Using governance frameworks (COBIT, ITIL, ISO 27001)","Writing and managing IT policies","Supporting IT audits"],
   br:[["itil","IT service management (ITIL)","IT service",{E:null,M:null,L:null},"E",H.itil],
-      ["data","Data analytics and dashboards (for example Power BI)","Dashboards",{E:null,M:null,L:null},"U",H.data],
+      ["data","Data analytics and dashboards","Dashboards",{E:null,M:null,L:null},"U",H.data],
       ["sox","IT controls for financial reporting (SOX)","SOX",{E:null,M:null,L:null},"U",H.sox],
       ["regs","Local regulations","Local rules",{E:null,M:null,L:null},"U",H.regs]],
-  fws:["COBIT","ITIL","ISO 27001"],certs:"Across all the job ads, CISA and CISM were named most, mostly as preferred.",
+  fws:["COBIT","ITIL","ISO 27001"],certs:"This research did not measure certificates for this role.",
   scen:"A department wants to buy a new software service next week. IT was not involved, and there is no review step for new tools. What do you do now, and what do you set up so it does not happen again?",
   grow:"We found too few job ads to show how this changes with level.",flag:"We found only a few job ads for this role, so treat this as a rough guide."},
  tr:{nm:"Technology risk management",about:"Finding, assessing and overseeing technology risk, often in banks and financial services.",
@@ -317,8 +317,8 @@ const F={
       ["cloud","Cloud","Cloud",{E:null,M:"I",L:null},"I",H.cloud],
       ["data","Data risk and data governance","Data",{E:null,M:"U",L:null},"U",H.datagov],
       ["change","Technology change and agile delivery","Change",{E:null,M:"U",L:null},"U","Join one sprint review or change board meeting as an observer, and note where risk is discussed."],
-      ["board","Board and executive reporting","Board",{E:null,M:"R",L:null},"U",H.board,1]],
-  fws:["ISO 27001","NIST CSF","APRA CPS 230 and 234 (Australia)"],certs:"CISA, CISSP and CRISC were often listed as required.",
+      ["board","Board and executive reporting","Board",{E:null,M:"U",L:null},"U",H.board,1]],
+  fws:["Technology risk frameworks","Risk appetite","APRA CPS 230 and CPS 234 (Australia)"],certs:"CISA, CISSP and CRISC were named in some of these job ads, and where named, as required.",
   scen:"The regulator asks why a new cloud outsourcing arrangement was not reported to them. What happened, what do you report, and which control was missing?",
   grow:"Senior job ads add AI and data risk, and board reporting.",flag:"Most job ads we found for this role were in Australia, where resilience rules are strong."},
  risk:{nm:"Enterprise and operational risk",about:"Finding, rating and reporting risks across the organization, and tracking what is done about them.",
@@ -332,7 +332,7 @@ const F={
       ["workshop","Running risk workshops","Workshops",{E:"R",M:"I",L:null},"U","Run one short risk workshop with a business team, and write up the risks they raised.",1],
       ["data","Data analytics and dashboards","Dashboards",{E:"R",M:"I",L:null},"U",H.data],
       ["bcm","Business continuity","Continuity",{E:"R",M:"I",L:null},"U",H.resil]],
-  fws:["COSO ERM","ISO 31000"],certs:"Our research did not find a clear certificate pattern for this role.",
+  fws:["COSO ERM"],certs:"This research did not measure certificates for this role.",
   scen:"Two department heads rate the same risk very differently. One says low, the other says critical. Management wants one answer by Friday. How do you agree on the rating?",
   grow:"Entry job ads focus on reports and rules. Mid ads add stakeholder influence, technology risk, projects, people management and analytics.",flag:""},
  comp:{alias:"cyber",nm:"Compliance",about:"Making sure the organization meets the laws, regulations and standards that apply to it, and can prove it.",
@@ -340,16 +340,16 @@ const F={
   flag:"In the job ads we read, technology compliance roles asked for the same skills as cybersecurity GRC, so this area uses the same picture."},
  priv:{nm:"Privacy and data protection",about:"How personal data is collected, used and protected, and meeting privacy laws.",
   core:["Applying GDPR or your local privacy law","Impact assessments, records of processing and data subject requests","Writing privacy policies and notices","Giving data protection advice"],
-  br:[["tools","Privacy tools (for example OneTrust or TrustArc)","Privacy tools",{E:"E",M:null,L:null},"E","Ask for access to your privacy tool, or try a free trial, and complete one record of processing from start to end."],
+  br:[["tools","Privacy management tools","Privacy tools",{E:"E",M:null,L:null},"E","Ask for access to your privacy tool, or try a free trial, and complete one record of processing from start to end."],
       ["ai","AI governance and the EU AI Act","AI",{E:"U",M:null,L:null},"I",H.ai],
       ["legal","Contracts and legal research","Contracts",{E:"U",M:null,L:null},"U",H.legal],
       ["sec","Information security and IT systems","Security",{E:"R",M:null,L:null},"U","Ask the security team to walk you through one incident, from the first alert to closure."],
       ["laws","Privacy laws in more than one country","Other laws",{E:"R",M:null,L:null},"U","Compare your main privacy law with one other country's law, and list three differences that would change your advice."],
       ["breach","Breach and incident handling","Breaches",{E:"U",M:null,L:null},"U","Read your breach response plan, and walk through it for one made-up case, including who you notify and when."],
       ["people","People management","People",{E:"R",M:null,L:null},"U",H.people,1]],
-  fws:["GDPR","UK GDPR","DPDP","PDPA"],certs:"IAPP certificates (CIPP, CIPM, CIPT) were named in most privacy job ads, mostly as preferred.",
+  fws:["GDPR","UK GDPR"],certs:"This research did not measure certificates for this role.",
   scen:"Marketing wants to reuse customer purchase data to train a recommendation model. No impact assessment exists and the launch is next month. Can it go ahead, and on what conditions?",
-  grow:"Entry job ads lean on privacy tools. Mid and lead ads add laws from several countries, the AI Act, contracts and managing a team.",flag:"Most job ads we found for this role were in the UK."},
+  grow:"Entry job ads lean on privacy tools. Mid and lead ads add laws from several countries, the AI Act, contracts and managing a team.",flag:"All the job ads we found for this role were in the UK."},
  ai:{nm:"AI governance",about:"Policies, risk checks and oversight for how the organization builds and uses AI.",
   core:["Writing AI policies and governance frameworks","AI use-case intake and risk ranking","Keeping an AI inventory","Applying the EU AI Act and NIST AI RMF"],
   br:[["priv","Privacy and data protection","Privacy",{E:null,M:"I",L:null},"I",H.priv],
@@ -357,17 +357,17 @@ const F={
       ["model","Model risk and model validation","Model risk",{E:null,M:"U",L:null},"U","Read one model validation report, or a public model card, and note how the model was tested."],
       ["people","People leadership","People",{E:null,M:"U",L:null},"U",H.people,1],
       ["tech","Technical AI and data background","AI tech",{E:null,M:"U",L:null},"U","Build one small AI tool, such as a chatbot on a public dataset, so you know how these systems work."]],
-  fws:["EU AI Act","NIST AI RMF","ISO/IEC 42001"],certs:"AIGP was named in some AI governance job ads, as preferred.",
+  fws:["EU AI Act","NIST AI RMF"],certs:"This research did not measure certificates for this role.",
   scen:"A team is already using a public AI chatbot with customer emails. It is not on the list of approved AI use. How risky is it, what controls do you put in place today, and what do you tell the team lead?",
   grow:"All the job ads we found were manager level, so we cannot show how this changes yet. Privacy is the strongest neighbouring skill.",flag:"All the job ads we found for this role were manager level."},
  airisk:{nm:"AI risk and model governance",about:"Testing and governing AI and machine learning models, mostly in banks and insurers.",
   core:["Model risk management","Validating AI and ML models (bias, explainability, performance)","AI risk assessment and inventory","Statistics and data science"],
   br:[["industry","Financial services and markets knowledge","Industry",{E:"E",M:"I",L:null},"I","Read one bank or insurer's annual risk report, and note how it describes model and AI risk."],
-      ["code","Programming (Python, R or SAS)","Coding",{E:"I",M:"I",L:null},"I",H.code,1],
+      ["code","Programming (Python or R)","Coding",{E:"I",M:"I",L:null},"I",H.code,1],
       ["sql","SQL and database queries","SQL",{E:"I",M:"R",L:null},"U","Write five SQL queries on a free public dataset, and check one result by hand.",1],
       ["genai","Cloud and generative AI tools","GenAI tools",{E:"I",M:"R",L:null},"U","Use a free cloud or AI platform account to build one small generative AI app, and note how you would test it."],
       ["cyber","Cyber and technology models","Cyber models",{E:"R",M:"I",L:null},"U","Ask the security team which tools or models they rely on to score risk, and how they know those models work."]],
-  fws:["SR 26-2 (US model risk guidance)","NIST AI RMF"],certs:"Advanced degrees (Master's or PhD) were often asked for at entry level.",
+  fws:["SR 26-2 (US model risk guidance)"],certs:"Advanced degrees (Master's or PhD) were often asked for at entry level.",
   scen:"A business team wants to launch a credit model that uses machine learning. Validation shows good accuracy overall but weaker results for one customer group. Do you approve it, and on what conditions?",
   grow:"Entry roles want a strong data and coding base plus industry knowledge. Mid roles add wider model types, such as cyber models.",flag:"We found only a few job ads for this role, all in North America."},
  eng:{nm:"GRC engineering",about:"Using code and automation to collect evidence and test controls.",
@@ -378,7 +378,7 @@ const F={
       ["aidev","AI-assisted development","AI coding",{E:null,M:null,L:null},"I","Use an AI coding tool to build one small compliance check, then review every line it wrote.",1],
       ["grc","Traditional GRC work (audits, policies, risk register)","GRC basics",{E:null,M:null,L:null},"I",H.audit],
       ["sql","SQL and data queries","SQL",{E:null,M:null,L:null},"U","Write five SQL queries on your own control data, and check one result by hand.",1]],
-  fws:["NIST 800-53","SOC 2","ISO 27001"],certs:"Rarely named. Scripting was required in every GRC engineering job ad we read.",
+  fws:[],fwNote:"The job ads asked for at least one compliance framework, without one standing out.",certs:"This research did not measure certificates for this role. Scripting was named in every GRC engineering job ad we read.",
   scen:"The auditor no longer accepts screenshots as evidence of multi-factor login. Design an automated check that proves it all the time, and decide what happens when it fails.",
   grow:"Entry job ads mix light scripting with classic GRC work. Lead ads add infrastructure as code, CI/CD, AI-assisted tools and managing a team.",flag:"We found only a few job ads for this role, so treat this as a rough guide."},
  tprm:{nm:"Third-party risk",about:"Checking the risk that vendors and suppliers bring, before and after the contract.",
@@ -389,7 +389,7 @@ const F={
       ["proc","Procurement and vendor onboarding","Procurement",{E:null,M:"U",L:null},"U","Sit with procurement for one new vendor purchase, and see where security questions fit in."],
       ["data","Risk metrics and data analytics","Metrics",{E:null,M:"U",L:null},"U",H.data],
       ["itgc","IT general controls and audit frameworks","IT controls",{E:null,M:"U",L:null},"U",H.sox]],
-  fws:["ISO 27001","SOC 2","NIST"],certs:"CTPRP, CISA and CRISC appeared often, mostly as preferred.",
+  fws:["ISO 27001","SOC 2","NIST"],certs:"CTPRP, CISA and CRISC were named in about half of these job ads, mostly as preferred.",
   scen:"A key vendor's SOC 2 report shows a problem with how they control changes, and the contract renews in two weeks. Do you renew, and on what terms?",
   grow:"Mid-level job ads add platforms, privacy and contract work with legal and procurement.",flag:""},
  bcr:{nm:"Business continuity and resilience",about:"Keeping critical services running during a disruption, and recovering them after.",
@@ -399,7 +399,7 @@ const F={
       ["itsc","IT service continuity and cyber resilience","IT recovery",{E:null,M:"U",L:null},"I","Ask IT for the recovery plan for one critical system, and check it against your business impact analysis."],
       ["people","People management and coaching","People",{E:null,M:"I",L:null},"I",H.people,1],
       ["audit","Supporting audits and regulatory reviews","Audits",{E:null,M:"U",L:null},"I",H.audit,1]],
-  fws:["ISO 22301","DORA","Local rules, for example NCEMA 7000 in the UAE"],certs:"CBCI, CBCP and ISO 22301 were named in about half of these job ads, mostly as an advantage.",
+  fws:["ISO 22301","DORA","Local rules, for example NCEMA 7000 in the UAE"],certs:"This research did not measure certificates for this role.",
   scen:"The payment service was down for six hours. The impact analysis said two hours was the limit. Did the plan fail, the test, or the analysis itself?",
   grow:"At mid level, third-party risk is part of almost every resilience job. Lead job ads add crisis communication and advising senior leaders.",flag:"We found only a few job ads for this role, mostly in the UK."},
  aud:{nm:"IT audit",about:"Testing IT controls and reporting findings, often for financial audits such as SOX.",
@@ -408,10 +408,10 @@ const F={
       ["tech","Cloud and AI basics","Cloud, AI",{E:null,M:null,L:null},"U",H.cloud],
       ["regs","Sector regulations","Regulations",{E:null,M:null,L:null},"U",H.regs],
       ["priv","Privacy","Privacy",{E:null,M:null,L:null},"U",H.priv],
-      ["data","Data analytics (for example Python or Tableau)","Analytics",{E:null,M:null,L:null},"U",H.data]],
-  fws:["COBIT","SOX","ISO 27001"],certs:"CISA was the main certificate asked for.",
+      ["data","Data analytics","Analytics",{E:null,M:null,L:null},"U",H.data]],
+  fws:[],fwNote:"The job ads named IT general controls and application controls rather than one framework.",certs:"CISA was the certificate named, as required or in progress.",
   scen:"Your test finds that developers can release changes straight to live systems without approval. Is this a real gap, how serious is it, and does another control cover it?",
-  grow:"We found too few job ads to show how this changes with level.",flag:"We found only a few job ads for this role, mostly short listings in Singapore."},
+  grow:"We found too few job ads to show how this changes with level.",flag:"We found only a few job ads for this role, all short listings in Singapore."},
  tool:{nm:"GRC platforms",about:"Setting up and running GRC software, whichever platform the organization uses.",
   core:["Setting up and configuring a GRC platform","Scripting on the platform","Workflow automation","Knowing the GRC modules (risk, policy, audit, vendor risk)"],
   br:[["fw","Compliance frameworks (NIST, ISO 27001, SOC, SOX)","Frameworks",{E:null,M:"E",L:null},"I",H.regs],
@@ -419,8 +419,8 @@ const F={
       ["dash","Reports and dashboards","Dashboards",{E:null,M:"I",L:null},"I",H.data],
       ["int","Integrations (REST, SOAP)","Integrations",{E:null,M:"R",L:null},"I","Build one small integration in a developer instance that brings data in from another system."],
       ["agile","Agile and Scrum","Agile",{E:null,M:"I",L:null},"U","Join one sprint planning and one review, and note how work is broken down and agreed.",1]],
-  fws:["The platform's risk, policy, audit and vendor modules"],certs:"Platform certificates (for example ServiceNow or Archer) appeared in most job ads, usually as required.",
-  scen:"Risk owners keep using Excel instead of the new risk module. Find out why, and change the workflow so they use it.",
+  fws:["The platform's risk, policy, audit and vendor modules"],certs:"A certificate for the platform was named in most of these job ads, usually as required.",
+  scen:"Risk owners keep using spreadsheets instead of the new risk module. Find out why, and change the workflow so they use it.",
   grow:"Entry job ads are mostly scripting and integrations. Mid and lead ads add framework and risk knowledge, programme management and design.",flag:""},
  lead:{nm:"GRC leadership",about:"Running a GRC team or function and reporting risk to senior management and the board.",
   core:["Owning and building the GRC programme","Cyber or technology risk management","Running audits and certifications","Policies and control frameworks"],
@@ -433,7 +433,7 @@ const F={
       ["tprm","Third-party risk","Vendors",{E:null,M:null,L:"U"},"U",H.tprm],
       ["aigov","AI governance (NIST AI RMF, ISO 42001)","AI",{E:null,M:null,L:"U"},"U",H.ai],
       ["strat","Strategy and planning","Strategy",{E:null,M:null,L:"U"},"U","Write a one-page plan for your GRC function for next year: three goals, what they cost, and how you will know they worked.",1]],
-  fws:["ISO 27001","SOC 2","DORA","PCI DSS"],certs:"Rarely named. Experience leading a team matters more.",
+  fws:["ISO 27001","SOC 2","DORA","PCI DSS"],certs:"This research did not measure certificates for this role.",
   scen:"The board asks one question: are we compliant? You have three frameworks in scope and one high-risk audit finding open. Write the one-page answer.",
   grow:"Leadership job ads spread across many areas: people, board reporting, strategy, and using AI and automation to run GRC.",flag:""}
 };
@@ -443,7 +443,7 @@ const SHARED=[
  {id:"s-comm",nm:"Writing and explaining clearly (reports, findings, risks)",short:"Clear writing",habit:"Take the last problem you reported in writing. Rewrite it so the reader understands it the first time. \"Access control is not effective\" becomes \"people who left the company can still log in.\"",skill:1}
 ];
 const LEVELS={E:"Entry (0 to 3 years)",M:"Mid (4 to 8 years)",L:"Lead (9+ years)"};
-const IMP={E:["Essential",3],I:["Important",2],U:["Useful",1],S:["Needed in every role",3]};
+const IMP={E:["Essential",3],I:["Important",2],U:["Useful",1],S:["Asked for in every role type",3]};
 const DQ=["I need help with it","I can do it on my own","I can guide others in it"];
 const BQ=["Not yet","I know the basics","I can explain it to someone else"];
 const SQ=["Not yet","With some help","Yes, on my own"];
@@ -454,7 +454,7 @@ const SHAPES={
  broad:["Broad, building depth","You work well with others and see the whole picture. But when an auditor or regulator asks a difficult question, you need one area you know deeply."],
  form:["Still forming","Both take years, and that is normal. Start with one area to go deep in and one habit from the list below."]
 };
-const KEY="drawyourt-v5",KEEP="drawyourt-saved-v2",MAXB=6;
+const KEY="drawyourt-v5",KEEP="drawyourt-saved-v2",MAXB=7;
 const EX={fam:"cyber",level:"M",r:{"d0":2,"d1":2,"d2":2,"d3":1,"s-stake":1,"s-comm":0,"regs":1,"tprm":0,"priv":1,"tools":0,"auto":0}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const role=k=>{const f=F[k];return f.alias?{...F[f.alias],...f}:f};
@@ -489,13 +489,14 @@ window.addEventListener("resize",closeTip);
 function lists(s){
   s=s||st;const f=role(s.fam);
   const depth=f.core.map((nm,i)=>({id:"d"+i,nm}));
-  const rows=f.br.map(b=>{const lv=b[3][s.level];const imp=lv||b[4];return {id:b[0],nm:b[1],short:b[2],imp,fallback:!lv,habit:b[5],skill:!!b[6]};})
-    .filter(x=>x.imp!=="R").sort((a,b)=>IMP[b.imp][1]-IMP[a.imp][1]).slice(0,MAXB);
+  const all=f.br.map(b=>{const lv=b[3][s.level];const imp=lv||b[4];return {id:b[0],nm:b[1],short:b[2],imp,fallback:!lv,habit:b[5],skill:!!b[6]};})
+    .filter(x=>x.imp!=="R").sort((a,b)=>IMP[b.imp][1]-IMP[a.imp][1]);
+  const top=all.filter(x=>x.imp!=="U"),rows=top.concat(all.filter(x=>x.imp==="U").slice(0,Math.max(0,MAXB-top.length)));
   const br=SHARED.map(x=>({...x,imp:"S"})).concat(rows);
   return {depth,br};
 }
 function qHTML(x,opts){
-  const badge=x.imp?`<div class="badge-row"><span class="badge ${x.imp==="S"?"E":x.imp}">${IMP[x.imp][0]}</span>${x.fallback?`<span class="lvl-note">based on all levels</span>`:""}</div>`:"";
+  const badge=x.imp?`<div class="badge-row"><span class="badge ${x.imp==="S"?"E":x.imp}">${IMP[x.imp][0]}</span></div>`:"";
   return `<div class="q"><div class="nm" id="n-${x.id}">${esc(x.nm)}</div>${badge}<div class="opts" role="radiogroup" aria-labelledby="n-${x.id}">${opts.map((o,i)=>`<input type="radio" id="q-${x.id}-${i}" name="q-${x.id}" value="${i}" ${has(x.id)&&rv(x.id)===i?"checked":""}><label for="q-${x.id}-${i}">${esc(o)}</label>`).join("")}</div></div>`;
 }
 function renderTop(){
@@ -503,7 +504,16 @@ function renderTop(){
   $("fams").querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{if(st.fam!==b.dataset.k){const keep={};SHARED.forEach(x=>{if(has(x.id))keep[x.id]=st.r[x.id];});st.fam=b.dataset.k;st.r=keep;}touch();all();}));
   const fl=role(st.fam).flag;$("famFlag").textContent=fl||"";$("famFlag").hidden=!fl;
   $("levels").innerHTML=Object.keys(LEVELS).map(k=>`<input type="radio" id="lv-${k}" name="lv" value="${k}" ${k===st.level?"checked":""}><label for="lv-${k}">${LEVELS[k]}</label>`).join("");
-  $("levels").querySelectorAll("input").forEach(r=>r.addEventListener("change",()=>{st.level=r.value;touch();renderQs();renderResult();}));
+  $("levels").querySelectorAll("input").forEach(r=>r.addEventListener("change",()=>{st.level=r.value;touch();renderLvlNote();renderQs();renderResult();}));
+  renderLvlNote();
+}
+function renderLvlNote(){
+  const f=role(st.fam),anyLv=lv=>f.br.some(b=>b[3][lv]);
+  let t="";
+  if(st.fam==="lead"&&st.level!=="L")t="GRC leadership job ads asked for at least 7 years of experience. If you are earlier in your career, use this to plan ahead.";
+  else if(!["E","M","L"].some(anyLv))t="We found too few job ads for this role to rate it by level, so the labels below use all levels.";
+  else if(!anyLv(st.level))t="We found no or too few job ads for this role at this level, so the labels below use all levels.";
+  $("lvlNote").textContent=t;$("lvlNote").hidden=!t;
 }
 function renderQs(){
   const {depth,br}=lists();
@@ -514,7 +524,7 @@ function renderQs(){
 }
 const W=x=>x.imp?IMP[x.imp][1]:1;
 const pct=(a,s)=>{const r=(s||st).r;let t=0,m=0;a.forEach(x=>{t+=W(x)*(r[x.id]||0);m+=W(x)*2;});return m?t/m:0;};
-const shapeKey=(dp,bp)=>{const d=dp>=.67,b=bp>=.6;return d&&b?"t":d?"deep":b?"broad":"form"};
+const shapeKey=(dp,bp)=>{const d=dp>=.5,b=bp>=.5;return d&&b?"t":d?"deep":b?"broad":"form"};
 function current(){
   const {depth,br}=lists(),qs=depth.concat(br),done=qs.filter(x=>has(x.id)).length;
   const dp=pct(depth),bp=pct(br);
@@ -530,9 +540,9 @@ function renderResult(){
   $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
   ["keepBtn","postBtn","printBtn","imgBtn"].forEach(id=>$(id).disabled=!c.full);
   $("export").hidden=true;$("postArea").hidden=true;
-  $("depthIntro").textContent=c.dp>=.67?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
-  $("fws").innerHTML=f.fws.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
-  $("certs").textContent=f.certs+(st.fam==="aud"||/did not find/.test(f.certs)?"":" Certificates usually come after the work, not before it.");
+  $("depthIntro").textContent=c.dp>=.5?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
+  $("fws").innerHTML=f.fwNote?`<p>${esc(f.fwNote)}</p>`:f.fws.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("certs").textContent=f.certs;
   $("scen").textContent=f.scen;
   $("grow").textContent=f.grow;
   const low=lowHabits(c.br);

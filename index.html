@@ -179,7 +179,6 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
       <section class="step" aria-labelledby="h2s">
         <div class="step-h"><h2 id="h2s"><span>2</span>Your depth</h2><button class="info" type="button" data-tip="Depth means you can answer the difficult questions in one area, without needing help." aria-label="What depth means">i</button></div>
         <p class="hint">Be honest. If you cannot think of a real example, choose the lower answer.</p>
-        <p class="note" id="exampleNote">These are example answers, so you can see how it works. Change them to your own.</p>
         <div id="depthQs"></div>
       </section>
 
@@ -187,7 +186,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
         <div class="step-h"><h2 id="h3s"><span>3</span>Your breadth</h2><button class="info" type="button" data-tip="Breadth means you know enough about the areas around you to understand the problem and talk to the people involved." aria-label="What breadth means">i</button></div>
         <div class="badge-row"><p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level.</p><button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Asked for in every role type: every type of GRC role we studied asks for it. Where we found few job ads at your level, the labels use all levels." aria-label="What the labels mean">i</button></div>
         <div id="breadthQs"></div>
-        <div class="btns"><a class="b solid jump" href="#result">See my result</a><button class="b" id="clearBtn" type="button">Clear my answers</button><button class="b" id="exampleBtn" type="button">Show the example</button></div>
+        <div class="btns"><a class="b solid jump" href="#result">See my result</a><button class="b" id="clearBtn" type="button">Clear my answers</button></div>
       </section>
     </div>
 
@@ -454,13 +453,12 @@ const SHAPES={
  broad:["Broad, building depth","You work well with others and see the whole picture. But when an auditor or regulator asks a difficult question, you need one area you know deeply."],
  form:["Still forming","Both take years, and that is normal. Start with one area to go deep in and one habit from the list below."]
 };
-const KEY="drawyourt-v5",KEEP="drawyourt-saved-v2",MAXB=7;
-const EX={fam:"cyber",level:"M",r:{"d0":2,"d1":2,"d2":2,"d3":1,"s-stake":1,"s-comm":0,"regs":1,"tprm":0,"priv":1,"tools":0,"auto":0}};
+const KEY="drawyourt-v6",KEEP="drawyourt-saved-v2",MAXB=7;
+const EX={fam:"cyber",level:"M",r:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const role=k=>{const f=F[k];return f.alias?{...F[f.alias],...f}:f};
 let st;try{const s=JSON.parse(localStorage.getItem(KEY)||"null");st=s&&F[s.fam]&&LEVELS[s.level]?s:clone(EX);}catch(e){st=clone(EX);}
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEEP)||"null");}catch(e){}
-let isEx=JSON.stringify(st)===JSON.stringify(EX);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -520,7 +518,6 @@ function renderQs(){
   $("depthQs").innerHTML=depth.map(x=>qHTML(x,DQ)).join("");
   $("breadthQs").innerHTML=br.map(x=>qHTML(x,x.skill?SQ:BQ)).join("");
   document.querySelectorAll("#depthQs .opts input,#breadthQs .opts input").forEach(r=>r.addEventListener("change",()=>{st.r[r.name.slice(2)]=+r.value;touch();renderResult();}));
-  $("exampleNote").hidden=!isEx;
 }
 const W=x=>x.imp?IMP[x.imp][1]:1;
 const pct=(a,s)=>{const r=(s||st).r;let t=0,m=0;a.forEach(x=>{t+=W(x)*(r[x.id]||0);m+=W(x)*2;});return m?t/m:0;};
@@ -591,10 +588,9 @@ async function makeImage(){
   ctx.fillStyle="#111827";ctx.font=`600 20px ${sans}`;ctx.textAlign="left";ctx.fillText("Hari Chand",Wd0/2-54,1297);
   $("tImg").src=cv.toDataURL("image/png");$("export").hidden=false;
 }
-function touch(){isEx=false;save();$("exampleNote").hidden=true;$("status").textContent="";}
+function touch(){save();$("status").textContent="";}
 function all(){renderTop();renderQs();renderResult();}
 $("clearBtn").addEventListener("click",()=>{st.r={};touch();all();});
-$("exampleBtn").addEventListener("click",()=>{st=clone(EX);isEx=true;save();all();});
 $("keepBtn").addEventListener("click",()=>keep());
 $("imgBtn").addEventListener("click",()=>{makeImage().then(()=>keep("Image ready below. Your result is also saved on this device.")).catch(()=>{$("status").textContent="The image could not be made in this browser. Try Print or save as PDF.";});});
 $("printBtn").addEventListener("click",()=>{keep("Opening print. Your result is also saved on this device.");$("printDate").textContent="My GRC T report, "+fmtDate(Date.now());try{window.print();}catch(e){}});

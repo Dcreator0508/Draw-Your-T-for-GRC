@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Draw Your T</title>
+<meta name="description" content="Map your GRC depth and breadth as a T, see your shape, and get your next steps.">
+<meta name="author" content="Hari Chand">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: practitioner to practitioner, plain and calm.
+   IDEA: the letter T from the post: one depth line, one breadth line.
+   PICTURE: the reader's own T, drawn live, with their shape named under it.
+   COLOUR and TYPE: series teal on a soft grey-green ground; IBM Plex Sans throughout.
+   LAYOUT: steps on the left, the live T on the right; one column on phones and in app browsers. */
+:root{
+  --bg:#F3F5F4;--surface:#FFFFFF;--ink:#111827;--muted:#4B5563;--faint:#6B7280;--line:#DFE5E3;
+  --accent:#0F6E66;--accent-ink:#0B544E;--accent-soft:#E3ECEA;--on-accent:#FFFFFF;--up:#1F7A3A;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1514;--surface:#172120;--ink:#E7EEEC;--muted:#A3B1AE;--faint:#8A9894;--line:#2A3634;--accent:#4FB3A8;--accent-ink:#7CCFC5;--accent-soft:#1D3431;--on-accent:#0B1716;--up:#7BCB92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1514;--surface:#172120;--ink:#E7EEEC;--muted:#A3B1AE;--faint:#8A9894;--line:#2A3634;--accent:#4FB3A8;--accent-ink:#7CCFC5;--accent-soft:#1D3431;--on-accent:#0B1716;--up:#7BCB92;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1120px;margin:0 auto;padding-block:36px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.kicker{font-size:14px;font-weight:600;color:var(--accent-ink)}
+header{display:grid;gap:12px;max-width:760px}
+h1{font-size:clamp(36px,6vw,52px);font-weight:700;letter-spacing:-.02em}
+.lede{font-size:18px;color:var(--muted);max-width:62ch}
+.small{font-size:13.5px;color:var(--faint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;margin-top:28px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:18px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px 22px;display:grid;gap:14px}
+@media (max-width:520px){.step,.panel,.card{padding:16px}}
+.step-h{display:flex;align-items:center;gap:8px}
+.step h2{font-size:21px}
+.step h2 span{color:var(--accent-ink);font-weight:600;margin-right:8px}
+.hint{font-size:14.5px;color:var(--muted)}
+/* info icon */
+.info{all:unset;cursor:pointer;flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--faint);color:var(--faint);font:italic 600 13px/19px Georgia,serif;text-align:center;position:relative}
+.info::after{content:"";position:absolute;inset:-11px}
+.info:hover,.info[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-ink)}
+.info:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tip{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+/* areas */
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+@media (max-width:420px){.fams{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.fam{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 0}
+.fam.on{background:var(--accent-soft);border-color:var(--accent)}
+.fam .pick{all:unset;cursor:pointer;flex:1;font-size:14.5px;font-weight:600;line-height:1.3;padding:10px 0 10px 12px;min-height:24px}
+.fam .pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.fam:hover{border-color:var(--accent)}
+label.lbl{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+select{font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:360px;min-height:44px}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* questions */
+.q{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}
+.q .nm{font-size:15.5px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{font-size:14px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--muted);min-height:40px;display:inline-flex;align-items:center}
+.opts input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.opts input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:13.5px;color:var(--muted);background:var(--accent-soft);border-radius:8px;padding:9px 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;min-height:44px;border-radius:8px;border:1px solid var(--accent);background:transparent;color:var(--accent-ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.b.solid{background:var(--accent);color:var(--on-accent)}
+.b:disabled{opacity:.45;cursor:not-allowed}
+.b:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.link{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.jump{display:none!important}
+@media (max-width:900px){.jump{display:inline-flex!important}}
+/* result */
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:16px}
+@media (max-width:900px){.side{position:static}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
+.panel h2{font-size:19px}
+.tshape{display:grid;justify-items:center;gap:4px}
+.bar{display:flex;gap:3px;width:100%}
+.cell{border-radius:5px;border:1px dashed var(--line);color:var(--muted);font-size:11px;line-height:1.2;text-align:center;display:flex;align-items:center;justify-content:center}
+.bar .cell{flex:1 1 0;min-height:104px;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:6px 1px}
+.stem{display:grid;gap:3px;width:42%}
+.stem .cell{min-height:52px;padding:6px}
+.cell.l1{background:color-mix(in srgb,var(--accent) 35%,var(--surface));border:1px solid transparent;color:var(--ink)}
+.cell.l2{background:var(--accent);border:1px solid transparent;color:var(--on-accent)}
+.cell.un{opacity:.45}
+.tlab{font-size:12px;color:var(--faint);width:100%;display:flex;justify-content:space-between}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px dashed var(--line)}
+.legend i.l1{background:color-mix(in srgb,var(--accent) 35%,var(--surface));border:0}
+.legend i.l2{background:var(--accent);border:0}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.meter .track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;background:var(--accent);border-radius:4px}
+.shape{border-radius:10px;background:var(--accent-soft);padding:14px 16px;display:grid;gap:6px}
+.shape b{font-size:22px;color:var(--accent-ink);line-height:1.15}
+.shape p{font-size:14.5px;color:var(--ink)}
+.cmp{display:grid;gap:6px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
+.cmp ul{margin:0;padding-left:18px;display:grid;gap:4px;color:var(--muted)}
+.cmp .up{color:var(--up);font-weight:600}
+.status{font-size:13.5px;color:var(--accent-ink);min-height:1em}
+.export img{width:100%;border:1px solid var(--line);border-radius:8px}
+.save-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.inapp{font-size:13.5px;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+textarea.post{font:inherit;font-size:14px;width:100%;min-height:150px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface);color:var(--ink)}
+/* next steps */
+.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+@media (max-width:760px){.next{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;align-content:start}
+.card h2{font-size:21px}
+.card h3{font-size:15px;margin-top:4px;display:flex;align-items:center;gap:8px}
+.card p,.card li{font-size:14.5px;color:var(--muted)}
+.card ol{margin:0;padding-left:20px;display:grid;gap:8px}
+.card li b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent-ink)}
+.badge.E{background:var(--accent);color:var(--on-accent)}
+.badge.I{background:var(--accent-soft)}
+.badge.U{border-color:var(--line);color:var(--muted)}
+.badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lvl-note{font-size:12.5px;color:var(--faint)}
+.flag{font-size:13.5px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+.lbl{font-size:14px;font-weight:600;margin:14px 0 6px}
+.levels{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+section.more{margin-top:36px;display:grid;gap:14px}
+section.more .head{display:flex;align-items:center;gap:8px}
+section.more h2{font-size:24px}
+.rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.rule h3{font-size:15px}
+.rule p{font-size:14.5px;color:var(--muted)}
+.basis{margin-top:32px;max-width:78ch}
+footer{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:13.5px;color:var(--faint)}
+footer .who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);font-size:15px}
+footer .who i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.printonly{display:none}
+@media print{
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--surface:#fff;--ink:#111827;--muted:#4B5563;--faint:#6B7280;--line:#D5DCDA;--accent:#0F6E66;--accent-ink:#0B544E;--accent-soft:#E3ECEA;--on-accent:#fff;color-scheme:light}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.info,.tip,.status{display:none!important}
+.printonly{display:block!important}
+.layout{display:block;margin-top:10px}.side{position:static}
+.panel,.card{break-inside:avoid}
+.next{grid-template-columns:1fr 1fr;margin-top:14px}
+.wrap{padding:0}
+}
+@media (prefers-reduced-motion:no-preference){.cell,.fill{transition:all .25s ease}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">From the series Why GRC hiring got hard</p>
+    <h1>Draw Your T</h1>
+    <p class="lede">No one in GRC knows everything. Aim for a T shape instead: one area you know well enough to answer the difficult questions, and enough knowledge of the areas around it to understand the problem and talk to the people involved. It takes about three minutes.</p>
+    <p class="small">Nothing you enter leaves your device.</p>
+    <p class="printonly kicker" id="printDate"></p>
+  </header>
+
+  <div class="layout">
+    <div class="steps">
+      <section class="step" aria-labelledby="h1s">
+        <div class="step-h"><h2 id="h1s"><span>1</span>Pick the area you want to go deep in</h2></div>
+        <p class="hint">Choose the area you want to be known for in your next job. Tap <b>i</b> to see what an area covers.</p>
+        <div class="fams" id="fams" role="group" aria-label="Areas"></div>
+        <p class="flag" id="famFlag" hidden></p>
+        <div><p class="lbl" id="lvlLbl">Your experience level</p><div class="opts levels" id="levels" role="radiogroup" aria-labelledby="lvlLbl"></div></div>
+      </section>
+
+      <section class="step" aria-labelledby="h2s">
+        <div class="step-h"><h2 id="h2s"><span>2</span>Your depth</h2><button class="info" type="button" data-tip="Depth means you can answer the difficult questions in one area, without needing help." aria-label="What depth means">i</button></div>
+        <p class="hint">Be honest. If you cannot think of a real example, choose the lower answer.</p>
+        <p class="note" id="exampleNote">These are example answers, so you can see how it works. Change them to your own.</p>
+        <div id="depthQs"></div>
+      </section>
+
+      <section class="step" aria-labelledby="h3s">
+        <div class="step-h"><h2 id="h3s"><span>3</span>Your breadth</h2><button class="info" type="button" data-tip="Breadth means you know enough about the areas around you to understand the problem and talk to the people involved." aria-label="What breadth means">i</button></div>
+        <div class="badge-row"><p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level.</p><button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Needed in every role: all GRC roles ask for it. Where we found few job ads at your level, the label is based on all levels." aria-label="What the labels mean">i</button></div>
+        <div id="breadthQs"></div>
+        <div class="btns"><a class="b solid jump" href="#result">See my result</a><button class="b" id="clearBtn" type="button">Clear my answers</button><button class="b" id="exampleBtn" type="button">Show the example</button></div>
+      </section>
+    </div>
+
+    <aside class="side" id="result" aria-label="Your T">
+      <div class="panel">
+        <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when most of your depth answers are &quot;I can do it on my own&quot; or &quot;I can guide others in it&quot;. Breadth counts as strong when most of your breadth answers are at the middle answer or higher, with the essential areas counting more than the useful ones. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
+        <p class="small" id="tSub"></p>
+        <div class="tshape" id="tshape"></div>
+        <div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div>
+        <div class="meters" id="meters"></div>
+        <div class="shape" id="shape"></div>
+        <div class="cmp" id="cmp" hidden></div>
+      </div>
+      <div class="panel save">
+        <div class="save-h">Keep or share your result<button class="info" type="button" data-tip="Your result is saved only on this device, with today's date. Come back in a few months, answer again, and you will see what grew. Printing and saving give you a report with your T, your shape and your next steps." aria-label="About saving">i</button></div>
+        <p class="inapp" id="inapp" hidden>You are in the LinkedIn app. To print or save the image, tap the three dots at the top and choose Open in browser. Copying the post works here.</p>
+        <div class="btns">
+          <button class="b solid" id="keepBtn" type="button">Save today's result</button>
+          <button class="b" id="postBtn" type="button">Copy a LinkedIn post</button>
+          <button class="b" id="printBtn" type="button">Print or save as PDF</button>
+          <button class="b" id="imgBtn" type="button">Save as image</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <textarea class="post" id="postArea" aria-label="Your LinkedIn post" hidden readonly></textarea>
+        <div class="export" id="export" hidden><img id="tImg" alt="Your T as an image"><p class="small">Press and hold the image, or right-click it, to save.</p></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="next">
+    <section class="card" aria-labelledby="dn">
+      <h2 id="dn">Next for your depth</h2>
+      <p id="depthIntro"></p>
+      <h3>Frameworks employers name for this area</h3>
+      <div class="chips" id="fws"></div>
+      <p>Also learn the local regulations that apply where you work.</p>
+      <h3>Certificates</h3>
+      <p id="certs"></p>
+      <h3>Practise a difficult case<button class="info" type="button" data-tip="This case is made up for practice. Work through it, then make it harder: the owner says no, the deadline comes forward, half the evidence is missing. Never use real data from an employer or client." aria-label="About the practice case">i</button></h3>
+      <p id="scen"></p>
+    </section>
+    <section class="card" aria-labelledby="bn">
+      <h2 id="bn">Next for your breadth</h2>
+      <p>Breadth grows through the work around you. Start with the areas employers ask for most. Do these regularly for a year and you will see the difference.</p>
+      <ol id="habits"></ol>
+      <h3>As you grow</h3>
+      <p id="grow"></p>
+    </section>
+  </div>
+
+  <section class="more" aria-labelledby="rd">
+    <div class="head"><h2 id="rd">Read a job ad like an employer</h2><button class="info" type="button" data-tip="Before you choose your area, read a few job ads for the job you want. These points come from reading full job ads line by line." aria-label="About these tips">i</button></div>
+    <div class="rules">
+      <div class="rule"><h3>Look at the words they use</h3><p>"Deep", "strong" or "proven" means they want depth. "Working knowledge" or "familiarity" means the basics are enough.</p></div>
+      <div class="rule"><h3>An "or" list asks for one item</h3><p>"SOC 2, ISO 27001, FedRAMP, CMMC, or GDPR" asks for one of the five, not all five.</p></div>
+      <div class="rule"><h3>Duties are not requirements</h3><p>Frameworks listed only under "what you will do" are often learned on the job.</p></div>
+      <div class="rule"><h3>Certificates are usually optional</h3><p>Fewer than a third of job ads named a certificate, and very few said one was required.</p></div>
+      <div class="rule"><h3>Communication is never optional</h3><p>It was required in most of the full job ads we read, and never listed as optional.</p></div>
+      <div class="rule"><h3>Check the other conditions</h3><p>Experience in a sector, security clearance, nationality and language are often listed apart from the skills.</p></div>
+    </div>
+  </section>
+
+  <p class="small basis">Based on research into GRC job ads from companies in North America, the UK and Europe, the Middle East and the Gulf, India and Asia-Pacific, published between May and November 2026. The questions, shape descriptions, practice cases and habits are our own guidance. Employer names and salaries are not included.</p>
+  <footer><span class="who"><i></i>Hari Chand</span><span>Draw Your T · From the series Why GRC hiring got hard</span></footer>
+</div>
+
+<script>
+{
+const TOOL_URL="";
+/* Habits reused across roles */
+const H={
+ tprm:"Ask to join one vendor review as an observer, and read that vendor's security report.",
+ priv:"Sit with your privacy team when they review a new project, and read one privacy impact assessment.",
+ regs:"Pick the main regulation where you work. Read how it is organized, then match ten of its requirements to work you already do.",
+ tools:"Ask for access to your GRC tool, or try a free trial of one, and build one small risk or control record from start to end.",
+ board:"Turn one risk into a one-page update for senior managers: what it is, how it is trending, and the decision you need.",
+ data:"Build one simple dashboard from your team's risk or control data, and ask a manager what they would change.",
+ people:"Mentor one junior colleague for three months, and agree one goal you work on together.",
+ proj:"Turn one piece of work into a one-page plan with milestones, owners and risks, and update it every week.",
+ code:"Write one small script that checks a file of evidence. A free course or an AI tool can help you start.",
+ cloud:"Use a free cloud account to set up one service, and read how its security settings work.",
+ itil:"Read your team's last few change and incident records, and ask the service manager how they decide priorities.",
+ sox:"Read your last IT controls or SOX test results, and ask the auditor how one control was tested.",
+ ai:"Find one AI tool your organization uses, and write down what could go wrong with it and who would notice.",
+ datagov:"Ask the data team how they classify and track data, and read one data quality report.",
+ resil:"Read the continuity plan for one critical service, and join the next recovery test or incident review as an observer.",
+ audit:"Help prepare for the next audit or regulator visit, and read the last inspection report.",
+ legal:"Read one contract or data processing agreement, and note what it says about security, sub-processors and breaches."
+};
+/* Breadth items: [id, question, T label, importance by level {E,M,L}, importance across all levels, habit, skill?]
+   Importance: E Essential, I Important, U Useful, R Rare, null = too few job ads at that level */
+const F={
+ cyber:{nm:"Cybersecurity GRC",about:"Security policies, controls, risk and audits, usually around ISO 27001, SOC 2 or NIST.",
+  core:["Working with ISO 27001, SOC 2 or NIST","Running risk assessments and the risk register","Writing security policies and procedures","Supporting audits and collecting evidence"],
+  br:[["regs","Local and sector regulations (for example NCA ECC, SAMA, DORA, RBI, MAS TRM)","Local rules",{E:"E",M:"E",L:null},"E",H.regs],
+      ["tprm","Third-party and vendor risk","Vendors",{E:"I",M:"U",L:null},"I",H.tprm],
+      ["priv","Privacy and data protection","Privacy",{E:"I",M:"U",L:null},"I",H.priv],
+      ["tools","GRC platforms and tools","GRC tools",{E:"R",M:"U",L:null},"U",H.tools],
+      ["auto","Automation and AI in GRC work","Automation",{E:"R",M:"U",L:null},"R","Automate one repetitive GRC task, such as an evidence reminder or a report, with a simple script or an AI tool.",1]],
+  fws:["ISO 27001","SOC 2","NIST CSF"],certs:"Across all the job ads, CISSP, CISM and ISO 27001 Lead Auditor or Implementer were named most, mostly as preferred, not required.",
+  scen:"Your ISO 27001 audit is in three weeks. Access review evidence is missing for two systems, and the system owner is on leave. What do you do first, and what do you tell the auditor?",
+  grow:"At mid level, job ads add GRC tools, third-party reviews and some automation. For lead roles, see GRC leadership.",flag:""},
+ cloud:{nm:"Cloud security compliance",about:"Keeping cloud systems compliant, for example under FedRAMP or NIST 800-53, with documentation and continuous monitoring.",
+  core:["FedRAMP or NIST 800-53 compliance","Security documentation and continuous monitoring","Cloud platform security (AWS, Azure or similar)"],
+  br:[["vuln","Vulnerability management and scan results","Vulnerabilities",{E:null,M:"I",L:null},"I","Read last month's vulnerability scan report for one system, and follow one critical finding until it is fixed."],
+      ["devsec","Software development and DevSecOps (for example Kubernetes, infrastructure as code)","DevSecOps",{E:null,M:"I",L:null},"I","Ask an engineer to walk you through one deployment pipeline, and note where security checks happen."],
+      ["logs","Logging and security monitoring","Monitoring",{E:null,M:"I",L:null},"I","Sit with the security operations team for an hour and see how alerts are raised and handled."],
+      ["iam","Identity and access management","Access",{E:null,M:"U",L:null},"U","Review one access list with its owner, and note who should no longer have access and why."],
+      ["prog","Programme management and executive reporting","Programmes",{E:null,M:"R",L:null},"U",H.proj,1]],
+  fws:["FedRAMP","NIST 800-53"],certs:"Our research did not find a clear certificate pattern for this role.",
+  scen:"A scan finds a critical vulnerability in a cloud system that is in your compliance scope, and the monthly report is due next week. What do you do first, and what goes in the report?",
+  grow:"Mid-level job ads are hands-on: scans, logging and access. Lead ads add programme management and executive reporting.",flag:"Most job ads we found for this role were FedRAMP roles in North America."},
+ itgov:{nm:"IT governance",about:"How IT is directed and controlled: IT policies, IT decisions and IT controls.",
+  core:["Using governance frameworks (COBIT, ITIL, ISO 27001)","Writing and managing IT policies","Supporting IT audits"],
+  br:[["itil","IT service management (ITIL)","IT service",{E:null,M:null,L:null},"E",H.itil],
+      ["data","Data analytics and dashboards (for example Power BI)","Dashboards",{E:null,M:null,L:null},"U",H.data],
+      ["sox","IT controls for financial reporting (SOX)","SOX",{E:null,M:null,L:null},"U",H.sox],
+      ["regs","Local regulations","Local rules",{E:null,M:null,L:null},"U",H.regs]],
+  fws:["COBIT","ITIL","ISO 27001"],certs:"Across all the job ads, CISA and CISM were named most, mostly as preferred.",
+  scen:"A department wants to buy a new software service next week. IT was not involved, and there is no review step for new tools. What do you do now, and what do you set up so it does not happen again?",
+  grow:"We found too few job ads to show how this changes with level.",flag:"We found only a few job ads for this role, so treat this as a rough guide."},
+ tr:{nm:"Technology risk management",about:"Finding, assessing and overseeing technology risk, often in banks and financial services.",
+  core:["Finding and assessing technology risk","Reviewing and challenging the first line","Testing controls","Using risk frameworks and risk appetite"],
+  br:[["resil","Operational resilience, disaster recovery and incidents","Resilience",{E:null,M:"E",L:null},"E",H.resil],
+      ["tprm","Third-party and vendor risk","Vendors",{E:null,M:"I",L:null},"I",H.tprm],
+      ["airisk","AI risk and AI governance","AI risk",{E:null,M:"I",L:null},"I",H.ai],
+      ["cloud","Cloud","Cloud",{E:null,M:"I",L:null},"I",H.cloud],
+      ["data","Data risk and data governance","Data",{E:null,M:"U",L:null},"U",H.datagov],
+      ["change","Technology change and agile delivery","Change",{E:null,M:"U",L:null},"U","Join one sprint review or change board meeting as an observer, and note where risk is discussed."],
+      ["board","Board and executive reporting","Board",{E:null,M:"R",L:null},"U",H.board,1]],
+  fws:["ISO 27001","NIST CSF","APRA CPS 230 and 234 (Australia)"],certs:"CISA, CISSP and CRISC were often listed as required.",
+  scen:"The regulator asks why a new cloud outsourcing arrangement was not reported to them. What happened, what do you report, and which control was missing?",
+  grow:"Senior job ads add AI and data risk, and board reporting.",flag:"Most job ads we found for this role were in Australia, where resilience rules are strong."},
+ risk:{nm:"Enterprise and operational risk",about:"Finding, rating and reporting risks across the organization, and tracking what is done about them.",
+  core:["Risk and control self-assessments","Key risk indicators and loss events","Testing controls and managing issues","Keeping risk registers"],
+  br:[["report","Management, committee and board reporting","Reporting",{E:"E",M:"E",L:null},"I",H.board,1],
+      ["tech","Technology and IT risk","Tech risk",{E:"R",M:"I",L:null},"I","Ask the IT risk team to walk you through their top three risks and how they rate them."],
+      ["regs","Regulatory knowledge","Regulations",{E:"I",M:"U",L:null},"I",H.regs],
+      ["proj","Project and programme management","Projects",{E:"R",M:"I",L:null},"U",H.proj,1],
+      ["tprm","Third-party and outsourcing risk","Vendors",{E:"U",M:"I",L:null},"U",H.tprm],
+      ["people","People management","People",{E:"R",M:"I",L:null},"U",H.people,1],
+      ["workshop","Running risk workshops","Workshops",{E:"R",M:"I",L:null},"U","Run one short risk workshop with a business team, and write up the risks they raised.",1],
+      ["data","Data analytics and dashboards","Dashboards",{E:"R",M:"I",L:null},"U",H.data],
+      ["bcm","Business continuity","Continuity",{E:"R",M:"I",L:null},"U",H.resil]],
+  fws:["COSO ERM","ISO 31000"],certs:"Our research did not find a clear certificate pattern for this role.",
+  scen:"Two department heads rate the same risk very differently. One says low, the other says critical. Management wants one answer by Friday. How do you agree on the rating?",
+  grow:"Entry job ads focus on reports and rules. Mid ads add stakeholder influence, technology risk, projects, people management and analytics.",flag:""},
+ comp:{alias:"cyber",nm:"Compliance",about:"Making sure the organization meets the laws, regulations and standards that apply to it, and can prove it.",
+  scen:"A new regulation will apply to you in six months, and nobody has read it yet. How do you find out what applies, who owns each part, and what to do first?",
+  flag:"In the job ads we read, technology compliance roles asked for the same skills as cybersecurity GRC, so this area uses the same picture."},
+ priv:{nm:"Privacy and data protection",about:"How personal data is collected, used and protected, and meeting privacy laws.",
+  core:["Applying GDPR or your local privacy law","Impact assessments, records of processing and data subject requests","Writing privacy policies and notices","Giving data protection advice"],
+  br:[["tools","Privacy tools (for example OneTrust or TrustArc)","Privacy tools",{E:"E",M:null,L:null},"E","Ask for access to your privacy tool, or try a free trial, and complete one record of processing from start to end."],
+      ["ai","AI governance and the EU AI Act","AI",{E:"U",M:null,L:null},"I",H.ai],
+      ["legal","Contracts and legal research","Contracts",{E:"U",M:null,L:null},"U",H.legal],
+      ["sec","Information security and IT systems","Security",{E:"R",M:null,L:null},"U","Ask the security team to walk you through one incident, from the first alert to closure."],
+      ["laws","Privacy laws in more than one country","Other laws",{E:"R",M:null,L:null},"U","Compare your main privacy law with one other country's law, and list three differences that would change your advice."],
+      ["breach","Breach and incident handling","Breaches",{E:"U",M:null,L:null},"U","Read your breach response plan, and walk through it for one made-up case, including who you notify and when."],
+      ["people","People management","People",{E:"R",M:null,L:null},"U",H.people,1]],
+  fws:["GDPR","UK GDPR","DPDP","PDPA"],certs:"IAPP certificates (CIPP, CIPM, CIPT) were named in most privacy job ads, mostly as preferred.",
+  scen:"Marketing wants to reuse customer purchase data to train a recommendation model. No impact assessment exists and the launch is next month. Can it go ahead, and on what conditions?",
+  grow:"Entry job ads lean on privacy tools. Mid and lead ads add laws from several countries, the AI Act, contracts and managing a team.",flag:"Most job ads we found for this role were in the UK."},
+ ai:{nm:"AI governance",about:"Policies, risk checks and oversight for how the organization builds and uses AI.",
+  core:["Writing AI policies and governance frameworks","AI use-case intake and risk ranking","Keeping an AI inventory","Applying the EU AI Act and NIST AI RMF"],
+  br:[["priv","Privacy and data protection","Privacy",{E:null,M:"I",L:null},"I",H.priv],
+      ["datagov","Data governance (for example data classification)","Data",{E:null,M:"U",L:null},"U",H.datagov],
+      ["model","Model risk and model validation","Model risk",{E:null,M:"U",L:null},"U","Read one model validation report, or a public model card, and note how the model was tested."],
+      ["people","People leadership","People",{E:null,M:"U",L:null},"U",H.people,1],
+      ["tech","Technical AI and data background","AI tech",{E:null,M:"U",L:null},"U","Build one small AI tool, such as a chatbot on a public dataset, so you know how these systems work."]],
+  fws:["EU AI Act","NIST AI RMF","ISO/IEC 42001"],certs:"AIGP was named in some AI governance job ads, as preferred.",
+  scen:"A team is already using a public AI chatbot with customer emails. It is not on the list of approved AI use. How risky is it, what controls do you put in place today, and what do you tell the team lead?",
+  grow:"All the job ads we found were manager level, so we cannot show how this changes yet. Privacy is the strongest neighbouring skill.",flag:"All the job ads we found for this role were manager level."},
+ airisk:{nm:"AI risk and model governance",about:"Testing and governing AI and machine learning models, mostly in banks and insurers.",
+  core:["Model risk management","Validating AI and ML models (bias, explainability, performance)","AI risk assessment and inventory","Statistics and data science"],
+  br:[["industry","Financial services and markets knowledge","Industry",{E:"E",M:"I",L:null},"I","Read one bank or insurer's annual risk report, and note how it describes model and AI risk."],
+      ["code","Programming (Python, R or SAS)","Coding",{E:"I",M:"I",L:null},"I",H.code,1],
+      ["sql","SQL and database queries","SQL",{E:"I",M:"R",L:null},"U","Write five SQL queries on a free public dataset, and check one result by hand.",1],
+      ["genai","Cloud and generative AI tools","GenAI tools",{E:"I",M:"R",L:null},"U","Use a free cloud or AI platform account to build one small generative AI app, and note how you would test it."],
+      ["cyber","Cyber and technology models","Cyber models",{E:"R",M:"I",L:null},"U","Ask the security team which tools or models they rely on to score risk, and how they know those models work."]],
+  fws:["SR 26-2 (US model risk guidance)","NIST AI RMF"],certs:"Advanced degrees (Master's or PhD) were often asked for at entry level.",
+  scen:"A business team wants to launch a credit model that uses machine learning. Validation shows good accuracy overall but weaker results for one customer group. Do you approve it, and on what conditions?",
+  grow:"Entry roles want a strong data and coding base plus industry knowledge. Mid roles add wider model types, such as cyber models.",flag:"We found only a few job ads for this role, all in North America."},
+ eng:{nm:"GRC engineering",about:"Using code and automation to collect evidence and test controls.",
+  core:["Scripting (Python, PowerShell or JavaScript)","Automated evidence collection and control testing","Compliance as code","At least one compliance framework"],
+  br:[["api","APIs and system integration","APIs",{E:null,M:null,L:null},"E","Connect two tools you use through their APIs, for example to pull user lists into a spreadsheet."],
+      ["iac","Infrastructure as code and cloud","Cloud, IaC",{E:null,M:null,L:null},"E",H.cloud],
+      ["devsec","DevSecOps and CI/CD pipelines","CI/CD",{E:null,M:null,L:null},"I","Ask an engineer to walk you through one deployment pipeline, and note where security checks happen."],
+      ["aidev","AI-assisted development","AI coding",{E:null,M:null,L:null},"I","Use an AI coding tool to build one small compliance check, then review every line it wrote.",1],
+      ["grc","Traditional GRC work (audits, policies, risk register)","GRC basics",{E:null,M:null,L:null},"I",H.audit],
+      ["sql","SQL and data queries","SQL",{E:null,M:null,L:null},"U","Write five SQL queries on your own control data, and check one result by hand.",1]],
+  fws:["NIST 800-53","SOC 2","ISO 27001"],certs:"Rarely named. Scripting was required in every GRC engineering job ad we read.",
+  scen:"The auditor no longer accepts screenshots as evidence of multi-factor login. Design an automated check that proves it all the time, and decide what happens when it fails.",
+  grow:"Entry job ads mix light scripting with classic GRC work. Lead ads add infrastructure as code, CI/CD, AI-assisted tools and managing a team.",flag:"We found only a few job ads for this role, so treat this as a rough guide."},
+ tprm:{nm:"Third-party risk",about:"Checking the risk that vendors and suppliers bring, before and after the contract.",
+  core:["Vendor risk assessments and ranking","Reviewing SOC reports and other evidence","Tracking fixes with vendors"],
+  br:[["tools","GRC and vendor risk platforms","Platforms",{E:null,M:"E",L:null},"I",H.tools],
+      ["priv","Privacy (data processing agreements)","Privacy",{E:null,M:"I",L:null},"I",H.priv],
+      ["legal","Contracts and legal terms","Contracts",{E:null,M:"U",L:null},"U",H.legal],
+      ["proc","Procurement and vendor onboarding","Procurement",{E:null,M:"U",L:null},"U","Sit with procurement for one new vendor purchase, and see where security questions fit in."],
+      ["data","Risk metrics and data analytics","Metrics",{E:null,M:"U",L:null},"U",H.data],
+      ["itgc","IT general controls and audit frameworks","IT controls",{E:null,M:"U",L:null},"U",H.sox]],
+  fws:["ISO 27001","SOC 2","NIST"],certs:"CTPRP, CISA and CRISC appeared often, mostly as preferred.",
+  scen:"A key vendor's SOC 2 report shows a problem with how they control changes, and the contract renews in two weeks. Do you renew, and on what terms?",
+  grow:"Mid-level job ads add platforms, privacy and contract work with legal and procurement.",flag:""},
+ bcr:{nm:"Business continuity and resilience",about:"Keeping critical services running during a disruption, and recovering them after.",
+  core:["Business impact analysis","Continuity plans and testing exercises","Resilience rules (ISO 22301, DORA or local rules)","Important business services and impact tolerances"],
+  br:[["tprm","Third-party and vendor risk","Vendors",{E:null,M:"E",L:null},"E",H.tprm],
+      ["incident","Incident and crisis management","Incidents",{E:null,M:"U",L:null},"I","Read other teams' incident reports, and join the next major incident review as an observer."],
+      ["itsc","IT service continuity and cyber resilience","IT recovery",{E:null,M:"U",L:null},"I","Ask IT for the recovery plan for one critical system, and check it against your business impact analysis."],
+      ["people","People management and coaching","People",{E:null,M:"I",L:null},"I",H.people,1],
+      ["audit","Supporting audits and regulatory reviews","Audits",{E:null,M:"U",L:null},"I",H.audit,1]],
+  fws:["ISO 22301","DORA","Local rules, for example NCEMA 7000 in the UAE"],certs:"CBCI, CBCP and ISO 22301 were named in about half of these job ads, mostly as an advantage.",
+  scen:"The payment service was down for six hours. The impact analysis said two hours was the limit. Did the plan fail, the test, or the analysis itself?",
+  grow:"At mid level, third-party risk is part of almost every resilience job. Lead job ads add crisis communication and advising senior leaders.",flag:"We found only a few job ads for this role, mostly in the UK."},
+ aud:{nm:"IT audit",about:"Testing IT controls and reporting findings, often for financial audits such as SOX.",
+  core:["Testing IT general and application controls","Risk-based audit planning","Audit reporting"],
+  br:[["sox","Financial audit and SOX","SOX",{E:null,M:null,L:null},"U",H.sox],
+      ["tech","Cloud and AI basics","Cloud, AI",{E:null,M:null,L:null},"U",H.cloud],
+      ["regs","Sector regulations","Regulations",{E:null,M:null,L:null},"U",H.regs],
+      ["priv","Privacy","Privacy",{E:null,M:null,L:null},"U",H.priv],
+      ["data","Data analytics (for example Python or Tableau)","Analytics",{E:null,M:null,L:null},"U",H.data]],
+  fws:["COBIT","SOX","ISO 27001"],certs:"CISA was the main certificate asked for.",
+  scen:"Your test finds that developers can release changes straight to live systems without approval. Is this a real gap, how serious is it, and does another control cover it?",
+  grow:"We found too few job ads to show how this changes with level.",flag:"We found only a few job ads for this role, mostly short listings in Singapore."},
+ tool:{nm:"GRC platforms",about:"Setting up and running GRC software, whichever platform the organization uses.",
+  core:["Setting up and configuring a GRC platform","Scripting on the platform","Workflow automation","Knowing the GRC modules (risk, policy, audit, vendor risk)"],
+  br:[["fw","Compliance frameworks (NIST, ISO 27001, SOC, SOX)","Frameworks",{E:null,M:"E",L:null},"I",H.regs],
+      ["risk","Risk knowledge (operational risk, third-party risk)","Risk",{E:null,M:"I",L:null},"I","Ask the risk team to walk you through how they rate one risk, then check how your platform records it."],
+      ["dash","Reports and dashboards","Dashboards",{E:null,M:"I",L:null},"I",H.data],
+      ["int","Integrations (REST, SOAP)","Integrations",{E:null,M:"R",L:null},"I","Build one small integration in a developer instance that brings data in from another system."],
+      ["agile","Agile and Scrum","Agile",{E:null,M:"I",L:null},"U","Join one sprint planning and one review, and note how work is broken down and agreed.",1]],
+  fws:["The platform's risk, policy, audit and vendor modules"],certs:"Platform certificates (for example ServiceNow or Archer) appeared in most job ads, usually as required.",
+  scen:"Risk owners keep using Excel instead of the new risk module. Find out why, and change the workflow so they use it.",
+  grow:"Entry job ads are mostly scripting and integrations. Mid and lead ads add framework and risk knowledge, programme management and design.",flag:""},
+ lead:{nm:"GRC leadership",about:"Running a GRC team or function and reporting risk to senior management and the board.",
+  core:["Owning and building the GRC programme","Cyber or technology risk management","Running audits and certifications","Policies and control frameworks"],
+  br:[["priv","Privacy and data protection","Privacy",{E:null,M:null,L:"I"},"I",H.priv],
+      ["people","People management and team building","People",{E:null,M:null,L:"I"},"I",H.people,1],
+      ["auto","Automation and AI in GRC work","Automation",{E:null,M:null,L:"I"},"I","Pick one manual GRC process your team runs, and plan how to automate it with your tools or AI.",1],
+      ["audit","Audit coordination","Audits",{E:null,M:null,L:"I"},"I",H.audit,1],
+      ["board","Executive and board reporting","Board",{E:null,M:null,L:"I"},"I",H.board,1],
+      ["regs","Local and sector regulations","Local rules",{E:null,M:null,L:"I"},"I",H.regs],
+      ["tprm","Third-party risk","Vendors",{E:null,M:null,L:"U"},"U",H.tprm],
+      ["aigov","AI governance (NIST AI RMF, ISO 42001)","AI",{E:null,M:null,L:"U"},"U",H.ai],
+      ["strat","Strategy and planning","Strategy",{E:null,M:null,L:"U"},"U","Write a one-page plan for your GRC function for next year: three goals, what they cost, and how you will know they worked.",1]],
+  fws:["ISO 27001","SOC 2","DORA","PCI DSS"],certs:"Rarely named. Experience leading a team matters more.",
+  scen:"The board asks one question: are we compliant? You have three frameworks in scope and one high-risk audit finding open. Write the one-page answer.",
+  grow:"Leadership job ads spread across many areas: people, board reporting, strategy, and using AI and automation to run GRC.",flag:""}
+};
+const ORDER=["cyber","comp","cloud","itgov","tr","risk","priv","ai","airisk","eng","tprm","bcr","aud","tool","lead"];
+const SHARED=[
+ {id:"s-stake",nm:"Working with other teams and stakeholders",short:"Stakeholders",habit:"Pick one team you rarely work with. Ask for 20 minutes to learn what they do and what worries them.",skill:1},
+ {id:"s-comm",nm:"Writing and explaining clearly (reports, findings, risks)",short:"Clear writing",habit:"Take the last problem you reported in writing. Rewrite it so the reader understands it the first time. \"Access control is not effective\" becomes \"people who left the company can still log in.\"",skill:1}
+];
+const LEVELS={E:"Entry (0 to 3 years)",M:"Mid (4 to 8 years)",L:"Lead (9+ years)"};
+const IMP={E:["Essential",3],I:["Important",2],U:["Useful",1],S:["Needed in every role",3]};
+const DQ=["I need help with it","I can do it on my own","I can guide others in it"];
+const BQ=["Not yet","I know the basics","I can explain it to someone else"];
+const SQ=["Not yet","With some help","Yes, on my own"];
+const LV=["Starting","Growing","Strong"];
+const SHAPES={
+ t:["T-shaped","You know one area deeply and enough of the areas around it. Keep building both, and start your CV with one result from your deep area."],
+ deep:["Deep, building breadth","Your work is likely correct, but other people may not see why it matters. Breadth helps them understand your findings and act on them."],
+ broad:["Broad, building depth","You work well with others and see the whole picture. But when an auditor or regulator asks a difficult question, you need one area you know deeply."],
+ form:["Still forming","Both take years, and that is normal. Start with one area to go deep in and one habit from the list below."]
+};
+const KEY="drawyourt-v5",KEEP="drawyourt-saved-v2",MAXB=6;
+const EX={fam:"cyber",level:"M",r:{"d0":2,"d1":2,"d2":2,"d3":1,"s-stake":1,"s-comm":0,"regs":1,"tprm":0,"priv":1,"tools":0,"auto":0}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const role=k=>{const f=F[k];return f.alias?{...F[f.alias],...f}:f};
+let st;try{const s=JSON.parse(localStorage.getItem(KEY)||"null");st=s&&F[s.fam]&&LEVELS[s.level]?s:clone(EX);}catch(e){st=clone(EX);}
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEEP)||"null");}catch(e){}
+let isEx=JSON.stringify(st)===JSON.stringify(EX);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rv=id=>st.r[id]||0;
+const has=id=>st.r[id]!==undefined;
+const fmtDate=d=>new Date(d).toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+
+/* info tips */
+let tipEl=null,tipBtn=null;
+function closeTip(){if(tipEl){tipEl.remove();tipEl=null;}if(tipBtn){tipBtn.setAttribute("aria-expanded","false");tipBtn=null;}}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".info");
+  if(!b){if(tipEl&&!e.target.closest(".tip"))closeTip();return;}
+  e.preventDefault();e.stopPropagation();
+  if(tipBtn===b){closeTip();return;}
+  closeTip();tipBtn=b;b.setAttribute("aria-expanded","true");
+  tipEl=document.createElement("div");tipEl.className="tip";tipEl.setAttribute("role","note");tipEl.textContent=b.dataset.tip;document.body.appendChild(tipEl);
+  const r=b.getBoundingClientRect(),w=tipEl.offsetWidth;
+  let left=r.left+window.scrollX+r.width/2-w/2;left=Math.max(window.scrollX+16,Math.min(left,window.scrollX+document.documentElement.clientWidth-w-16));
+  tipEl.style.left=left+"px";tipEl.style.top=(r.bottom+window.scrollY+8)+"px";
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTip();});
+window.addEventListener("resize",closeTip);
+
+/* the questions for the chosen area and level */
+function lists(s){
+  s=s||st;const f=role(s.fam);
+  const depth=f.core.map((nm,i)=>({id:"d"+i,nm}));
+  const rows=f.br.map(b=>{const lv=b[3][s.level];const imp=lv||b[4];return {id:b[0],nm:b[1],short:b[2],imp,fallback:!lv,habit:b[5],skill:!!b[6]};})
+    .filter(x=>x.imp!=="R").sort((a,b)=>IMP[b.imp][1]-IMP[a.imp][1]).slice(0,MAXB);
+  const br=SHARED.map(x=>({...x,imp:"S"})).concat(rows);
+  return {depth,br};
+}
+function qHTML(x,opts){
+  const badge=x.imp?`<div class="badge-row"><span class="badge ${x.imp==="S"?"E":x.imp}">${IMP[x.imp][0]}</span>${x.fallback?`<span class="lvl-note">based on all levels</span>`:""}</div>`:"";
+  return `<div class="q"><div class="nm" id="n-${x.id}">${esc(x.nm)}</div>${badge}<div class="opts" role="radiogroup" aria-labelledby="n-${x.id}">${opts.map((o,i)=>`<input type="radio" id="q-${x.id}-${i}" name="q-${x.id}" value="${i}" ${has(x.id)&&rv(x.id)===i?"checked":""}><label for="q-${x.id}-${i}">${esc(o)}</label>`).join("")}</div></div>`;
+}
+function renderTop(){
+  $("fams").innerHTML=ORDER.map(k=>`<div class="fam ${k===st.fam?"on":""}"><button type="button" class="pick" data-k="${k}" aria-pressed="${k===st.fam}">${esc(F[k].nm)}</button><button type="button" class="info" data-tip="${esc(F[k].about)}" aria-label="About ${esc(F[k].nm)}">i</button></div>`).join("");
+  $("fams").querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{if(st.fam!==b.dataset.k){const keep={};SHARED.forEach(x=>{if(has(x.id))keep[x.id]=st.r[x.id];});st.fam=b.dataset.k;st.r=keep;}touch();all();}));
+  const fl=role(st.fam).flag;$("famFlag").textContent=fl||"";$("famFlag").hidden=!fl;
+  $("levels").innerHTML=Object.keys(LEVELS).map(k=>`<input type="radio" id="lv-${k}" name="lv" value="${k}" ${k===st.level?"checked":""}><label for="lv-${k}">${LEVELS[k]}</label>`).join("");
+  $("levels").querySelectorAll("input").forEach(r=>r.addEventListener("change",()=>{st.level=r.value;touch();renderQs();renderResult();}));
+}
+function renderQs(){
+  const {depth,br}=lists();
+  $("depthQs").innerHTML=depth.map(x=>qHTML(x,DQ)).join("");
+  $("breadthQs").innerHTML=br.map(x=>qHTML(x,x.skill?SQ:BQ)).join("");
+  document.querySelectorAll("#depthQs .opts input,#breadthQs .opts input").forEach(r=>r.addEventListener("change",()=>{st.r[r.name.slice(2)]=+r.value;touch();renderResult();}));
+  $("exampleNote").hidden=!isEx;
+}
+const W=x=>x.imp?IMP[x.imp][1]:1;
+const pct=(a,s)=>{const r=(s||st).r;let t=0,m=0;a.forEach(x=>{t+=W(x)*(r[x.id]||0);m+=W(x)*2;});return m?t/m:0;};
+const shapeKey=(dp,bp)=>{const d=dp>=.67,b=bp>=.6;return d&&b?"t":d?"deep":b?"broad":"form"};
+function current(){
+  const {depth,br}=lists(),qs=depth.concat(br),done=qs.filter(x=>has(x.id)).length;
+  const dp=pct(depth),bp=pct(br);
+  return {depth,br,qs,done,full:done===qs.length,dp,bp,shape:SHAPES[shapeKey(dp,bp)]};
+}
+function lowHabits(br){return br.map((x,i)=>({x,i,v:rv(x.id)})).filter(o=>has(o.x.id)&&o.v<2).sort((a,b)=>W(b.x)-W(a.x)||a.v-b.v||a.i-b.i).slice(0,3);}
+function renderResult(){
+  const c=current(),f=role(st.fam);
+  const cell=x=>{const v=rv(x.id);return `<div class="cell ${!has(x.id)?"un":v?"l"+v:""}" title="${esc(x.nm)}">${esc(x.short||x.nm)}</div>`};
+  $("tSub").textContent=f.nm+" · "+LEVELS[st.level];
+  $("tshape").innerHTML=`<div class="tlab"><span>Breadth</span></div><div class="bar">${c.br.map(cell).join("")}</div><div class="stem">${c.depth.map(cell).join("")}</div><div class="tlab" style="justify-content:center"><span>Depth</span></div>`;
+  $("meters").innerHTML=[["Depth",c.dp],["Breadth",c.bp]].map(([n,p])=>`<div class="meter"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.round(p*100)}%"></div></div></div>`).join("");
+  $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
+  ["keepBtn","postBtn","printBtn","imgBtn"].forEach(id=>$(id).disabled=!c.full);
+  $("export").hidden=true;$("postArea").hidden=true;
+  $("depthIntro").textContent=c.dp>=.67?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
+  $("fws").innerHTML=f.fws.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("certs").textContent=f.certs+(st.fam==="aud"||/did not find/.test(f.certs)?"":" Certificates usually come after the work, not before it.");
+  $("scen").textContent=f.scen;
+  $("grow").textContent=f.grow;
+  const low=lowHabits(c.br);
+  $("habits").innerHTML=low.length?low.map(o=>`<li><b>${esc(o.x.short)}</b> <span class="badge ${o.x.imp==="S"?"E":o.x.imp}">${IMP[o.x.imp][0]}</span><br>${esc(o.x.habit)}</li>`).join(""):(c.full?`<li>Your breadth is strong in every area employers ask for. Keep reading other teams' incident reports so it stays up to date.</li>`:`<li>Answer the breadth questions to see which habits to start with.</li>`);
+  renderCompare();
+}
+function renderCompare(){
+  const el=$("cmp");
+  if(!saved){el.hidden=true;return;}
+  el.hidden=false;
+  const when=fmtDate(saved.date);
+  if(saved.fam!==st.fam){el.innerHTML=`<span><b>Saved on ${esc(when)}:</b> ${esc(saved.shape)} in ${esc(F[saved.fam]?F[saved.fam].nm:"another area")}. Pick that area again to compare.</span>`;return;}
+  const {depth,br}=lists();
+  const ch=depth.concat(br).filter(x=>saved.r[x.id]!==undefined&&has(x.id)&&saved.r[x.id]!==rv(x.id)).map(x=>{const a=saved.r[x.id],b=rv(x.id);return `<li><span class="${b>a?"up":""}">${esc(x.short||x.nm)}</span>: ${LV[a]} to ${LV[b]}</li>`;});
+  el.innerHTML=`<span><b>Compared with ${esc(when)}</b> (then: ${esc(saved.shape)})</span>${ch.length?`<ul>${ch.join("")}</ul>`:`<span class="small">No changes since then. Answer again when your work changes.</span>`}`;
+}
+function keep(msg){
+  const c=current();if(!c.full)return;
+  saved={date:Date.now(),fam:st.fam,level:st.level,r:clone(st.r),shape:c.shape[0]};
+  try{localStorage.setItem(KEEP,JSON.stringify(saved));}catch(e){}
+  renderCompare();$("status").textContent=msg===undefined?"Saved on this device with today's date. Come back in a few months to see what grew.":msg;
+}
+function postText(){
+  const c=current(),f=role(st.fam),low=lowHabits(c.br);
+  const nm=n=>/^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n;
+  return `I drew my GRC T today.\n\nMy shape: ${c.shape[0]}.\nThe area I am going deep in: ${f.nm}.\n${low.length?"The breadth I am building next: "+nm(low[0].x.nm)+".\n":""}\nNo one in GRC knows everything. One deep area and enough breadth around it is a better goal.${TOOL_URL?"\n\nDraw yours: "+TOOL_URL:""}\n\n#GRC #TShapedSkills #CareerGrowth`;
+}
+function wrap(ctx,t,x,y,w,lh){const ws=t.split(" ");let l="",ls=[];ws.forEach(word=>{const k=l?l+" "+word:word;if(ctx.measureText(k).width>w&&l){ls.push(l);l=word;}else l=k;});if(l)ls.push(l);ls.forEach((q,i)=>ctx.fillText(q,x,y+i*lh));return ls.length}
+function bx(ctx,x,y,w,h,v){const f=["#FFFFFF","#9FC6C1","#0F6E66"];ctx.fillStyle=f[v];ctx.beginPath();ctx.roundRect(x,y,w,h,8);ctx.fill();if(!v){ctx.setLineDash([6,5]);ctx.strokeStyle="#B9C6C2";ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);}return v===2?"#FFFFFF":"#111827"}
+async function makeImage(){
+  try{await Promise.all([document.fonts.load('700 40px "IBM Plex Sans"'),document.fonts.load('500 18px "IBM Plex Sans"')]);}catch(e){}
+  const Wd0=1080,H0=1350,cv=document.createElement("canvas");cv.width=Wd0*2;cv.height=H0*2;const ctx=cv.getContext("2d");ctx.scale(2,2);
+  const sans='"IBM Plex Sans",Arial,sans-serif',c=current(),f=role(st.fam);
+  ctx.fillStyle="#F3F5F4";ctx.fillRect(0,0,Wd0,H0);ctx.textBaseline="alphabetic";ctx.textAlign="left";
+  ctx.fillStyle="#0B544E";ctx.font=`600 20px ${sans}`;ctx.fillText("Draw Your T",72,96);
+  ctx.fillStyle="#111827";ctx.font=`700 56px ${sans}`;ctx.fillText(c.shape[0],72,168);
+  ctx.fillStyle="#4B5563";ctx.font=`500 22px ${sans}`;ctx.fillText(f.nm+" · "+LEVELS[st.level],72,208);
+  const L=72,Wd=Wd0-144,g=6,bw=(Wd-g*(c.br.length-1))/c.br.length,by=270,bh=260;
+  ctx.fillStyle="#6B7280";ctx.font=`500 16px ${sans}`;ctx.fillText("Breadth",L,256);
+  c.br.forEach((x,i)=>{const X=L+i*(bw+g),col=bx(ctx,X,by,bw,bh,rv(x.id));ctx.save();ctx.translate(X+bw/2,by+bh/2);ctx.rotate(-Math.PI/2);ctx.fillStyle=col;ctx.font=`500 ${bw<80?17:19}px ${sans}`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(x.short,0,0);ctx.restore();});
+  const sw=460,sx=(Wd0-sw)/2;let sy=by+bh+8;const sh=c.depth.length>3?92:120;
+  c.depth.forEach(x=>{const col=bx(ctx,sx,sy,sw,sh,rv(x.id));ctx.fillStyle=col;ctx.font=`500 19px ${sans}`;ctx.textAlign="center";const n=Math.ceil(ctx.measureText(x.nm).width/(sw-40));wrap(ctx,x.nm,Wd0/2,sy+sh/2+7-(n-1)*12,sw-40,24);sy+=sh+6;});
+  ctx.fillStyle="#6B7280";ctx.font=`500 16px ${sans}`;ctx.textAlign="center";ctx.fillText("Depth",Wd0/2,sy+24);
+  let lx=Wd0/2-210;[["Starting",0],["Growing",1],["Strong",2]].forEach(([t,v])=>{bx(ctx,lx,sy+48,22,22,v);ctx.fillStyle="#4B5563";ctx.font=`500 17px ${sans}`;ctx.textAlign="left";ctx.fillText(t,lx+30,sy+65);lx+=150;});
+  ctx.fillStyle="#0F6E66";ctx.beginPath();ctx.arc(Wd0/2-68,1290,6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#111827";ctx.font=`600 20px ${sans}`;ctx.textAlign="left";ctx.fillText("Hari Chand",Wd0/2-54,1297);
+  $("tImg").src=cv.toDataURL("image/png");$("export").hidden=false;
+}
+function touch(){isEx=false;save();$("exampleNote").hidden=true;$("status").textContent="";}
+function all(){renderTop();renderQs();renderResult();}
+$("clearBtn").addEventListener("click",()=>{st.r={};touch();all();});
+$("exampleBtn").addEventListener("click",()=>{st=clone(EX);isEx=true;save();all();});
+$("keepBtn").addEventListener("click",()=>keep());
+$("imgBtn").addEventListener("click",()=>{makeImage().then(()=>keep("Image ready below. Your result is also saved on this device.")).catch(()=>{$("status").textContent="The image could not be made in this browser. Try Print or save as PDF.";});});
+$("printBtn").addEventListener("click",()=>{keep("Opening print. Your result is also saved on this device.");$("printDate").textContent="My GRC T report, "+fmtDate(Date.now());try{window.print();}catch(e){}});
+$("postBtn").addEventListener("click",()=>{
+  const t=postText(),ta=$("postArea");keep("");
+  const show=m=>{ta.value=t;ta.hidden=false;ta.focus();ta.select();$("status").textContent=m;};
+  try{navigator.clipboard.writeText(t).then(()=>{ta.value=t;ta.hidden=false;$("status").textContent="Copied. Paste it into a LinkedIn post, and add your image if you saved one.";},()=>show("Select the text below and copy it."));}catch(e){show("Select the text below and copy it.");}
+});
+if(/LinkedInApp/i.test(navigator.userAgent))$("inapp").hidden=false;
+all();
+
+}
+</script>
+</body>
+</html>

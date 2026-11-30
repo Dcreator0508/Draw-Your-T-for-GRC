@@ -1,0 +1,27 @@
+# Draw Your T
+
+A free, simple self-check for GRC professionals.
+
+No one in GRC knows everything. Aim for a T shape instead: one area you know well enough to answer the difficult questions, and enough knowledge of the areas around it to understand the problem and talk to the people involved.
+
+## What it does
+
+1. You pick the area you want to go deep in, and your experience level.
+2. You answer a few questions about your depth and your breadth.
+3. You see your T, your shape today, and what to do next.
+
+The breadth areas, and how much each one is needed at your level, come from reading GRC job ads line by line. Where we found only a few job ads, the tool says so.
+
+## Private by default
+
+Everything runs in your browser. Nothing you enter leaves your device. Your saved result is kept only in your browser on this device.
+
+## Use it
+
+Open the link in the About section of this page, or download `index.html` and open it in any browser.
+
+## Part of a series
+
+Built alongside the series "Why GRC hiring got hard" by Hari Chand.
+
+This is a guide, not a test.

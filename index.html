@@ -256,7 +256,7 @@ header .lede,header .small,.steps,.btns,.export,.save,section.more,.note,.jump,.
 
 <script>
 {
-const TOOL_URL="";
+const TOOL_URL="https://dcreator0508.github.io/Draw-Your-T-for-GRC/";
 /* Habits reused across roles */
 const H={
  tprm:"Ask to join one vendor review as an observer, and read that vendor's security report.",
@@ -567,7 +567,7 @@ function keep(msg){
 }
 function postText(){
   const c=current(),f=role(st.fam),low=lowHabits(c.br);
-  const nm=n=>/^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n;
+  const nm=n=>{n=n.replace(/\s*\([^)]*\)\s*$/,"");return /^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n;};
   return `I drew my GRC T today.\n\nMy shape: ${c.shape[0]}.\nThe area I am going deep in: ${f.nm}.\n${low.length?"The breadth I am building next: "+nm(low[0].x.nm)+".\n":""}\nNo one in GRC knows everything. One deep area and enough breadth around it is a better goal.${TOOL_URL?"\n\nDraw yours: "+TOOL_URL:""}\n\n#GRC #TShapedSkills #CareerGrowth`;
 }
 function wrap(ctx,t,x,y,w,lh){const ws=t.split(" ");let l="",ls=[];ws.forEach(word=>{const k=l?l+" "+word:word;if(ctx.measureText(k).width>w&&l){ls.push(l);l=word;}else l=k;});if(l)ls.push(l);ls.forEach((q,i)=>ctx.fillText(q,x,y+i*lh));return ls.length}

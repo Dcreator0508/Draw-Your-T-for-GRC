@@ -18,7 +18,7 @@ Everything runs in your browser. Nothing you enter leaves your device. Your save
 
 ## Use it
 
-Open the link in the About section of this page, or download `index.html` and open it in any browser.
+Open https://dcreator0508.github.io/Draw-Your-T-for-GRC/ or download `index.html` and open it in any browser.
 
 ## Part of a series
 

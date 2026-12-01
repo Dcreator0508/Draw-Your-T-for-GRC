@@ -104,7 +104,8 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .cmp{display:grid;gap:6px;font-size:14px;border-top:1px solid var(--line);padding-top:12px}
 .cmp ul{margin:0;padding-left:18px;display:grid;gap:4px;color:var(--muted)}
 .cmp .up{color:var(--up);font-weight:600}
-.status{font-size:13.5px;color:var(--accent-ink);min-height:1em}
+.status{font-size:13.5px;color:var(--accent-ink)}
+.status:empty{display:none}
 .export img{width:100%;border:1px solid var(--line);border-radius:8px}
 .save-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
 .inapp{font-size:13.5px;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
@@ -147,11 +148,12 @@ footer .who i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
 .side .stem .cell{min-height:40px}
 .prog{font-size:14.5px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:8px;padding:9px 12px}
 @media (max-width:900px){.side{display:none}}
-.after{max-width:860px;margin:28px auto 0;display:grid;gap:18px}
+
 .result{gap:14px}
 .t2{display:grid;gap:8px}
 .rbody{display:grid;gap:14px}
-@media (min-width:901px){.result{grid-template-columns:340px minmax(0,1fr);column-gap:24px;align-items:start}.result>h2{grid-column:1/-1}.t2{grid-row:2/5}}
+@media (min-width:901px){#result{display:none}.m-only{display:none!important}.side .bar .cell{min-height:80px}.side .stem .cell{min-height:36px}.side .panel{gap:12px}.liveres{display:grid;gap:12px}.liveres:empty{display:none}.liveres .save{padding-top:12px}.liveres .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}.liveres .btns .b{justify-content:center;font-size:13px;padding:8px 8px;min-height:40px;text-align:center}.liveres .shape{padding:12px 14px}.liveres .shape b{font-size:20px}.liveres .shape p{font-size:14px}.liveres .save-h{font-size:14px}.side.done .meters{display:none}}
+@media (max-width:900px){.d-only{display:none!important}}
 .save{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px}
 .next .part{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .next .part:first-of-type{border-top:0;padding-top:0}
@@ -182,11 +184,12 @@ body.has-mini{padding-bottom:96px}
 @media print{
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--surface:#fff;--ink:#111827;--muted:#4B5563;--faint:#6B7280;--line:#D5DCDA;--accent:#0F6E66;--accent-ink:#0B544E;--accent-soft:#E3ECEA;--on-accent:#fff;color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header .lede,header .small,.steps,.side,.mini,.btns,.export,.save,details.more,.note,.info,.tip,.status{display:none!important}
+header .lede,header .small,.step,.side,.mini,.btns,.export,.save,details.more,.note,.info,.tip,.status{display:none!important}
+#result{display:grid!important}
 .t2{display:grid!important}
 .after{max-width:none;margin-top:10px}
 .printonly{display:block!important}
-.layout{display:none}
+.layout{display:block;margin-top:10px}.steps{display:grid;gap:14px}
 .result,.next .part{break-inside:avoid}
 .wrap{padding:0}
 }
@@ -223,31 +226,14 @@ header .lede,header .small,.steps,.side,.mini,.btns,.export,.save,details.more,.
         <div class="step-h"><h2 id="h3s"><span>3</span>Your breadth</h2><button class="info" type="button" data-tip="Breadth means you know enough about the areas around you to understand the problem and talk to the people involved." aria-label="What breadth means">i</button></div>
         <div class="badge-row"><p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level.</p><button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Asked for in every role type: every type of GRC role we studied asks for it. Where we found few job ads at your level, the labels use all levels." aria-label="What the labels mean">i</button></div>
         <div id="breadthQs"></div>
-        <div class="btns"><a class="b solid" href="#result">See my result</a><button class="b" id="clearBtn" type="button">Clear my answers</button></div>
+        <div class="btns"><a class="b solid m-only" href="#result">See my result</a><a class="b solid d-only" href="#nx">See what to do next</a><button class="b" id="clearBtn" type="button">Clear my answers</button></div>
       </section>
-    </div>
-
-    <aside class="side" id="live" aria-label="Your T so far">
-      <div class="panel">
-        <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when none of your depth answers is &quot;I need help with it&quot; and at least one is &quot;I can guide others in it&quot;. Breadth counts as strong when none of the essential areas, or the areas asked for in every role type, is &quot;Not yet&quot;, and at least half of your breadth answers are the top answer. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
-        <p class="small" id="tSub"></p>
-        <div class="tshape" id="tshape"></div>
-        <div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div>
-        <div class="meters" id="meters"></div>
-        <p class="prog" id="prog"></p>
-      </div>
-    </aside>
-  </div>
-
-  <a class="mini" id="mini" href="#result" hidden aria-label="See your result"><span class="mt" id="miniT"></span><span class="mtxt" id="miniTxt"></span><span class="mgo">See result</span></a>
-
-  <div class="after">
     <section class="card result" id="result" aria-labelledby="rh">
       <h2 id="rh">Your result</h2>
       <div class="t2"><p class="small" id="tSub2"></p><div class="tshape" id="tshape2"></div><div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div></div>
       <div class="shape" id="shape"></div>
       <div class="cmp" id="cmp" hidden></div>
-      <div class="save">
+      <div class="save" id="saveBox">
         <div class="save-h">Keep or share your result<button class="info" type="button" data-tip="Your result is saved only on this device, with today's date. Come back in a few months, answer again, and you will see what grew. Printing and saving give you a report with your T, your shape and your next steps." aria-label="About saving">i</button></div>
         <p class="inapp" id="inapp" hidden>You are in the LinkedIn app. To print or save the image, tap the three dots at the top and choose Open in browser. Copying the post works here.</p>
         <div class="btns">
@@ -295,7 +281,22 @@ header .lede,header .small,.steps,.side,.mini,.btns,.export,.save,details.more,.
       <div class="rule"><h3>Check the other conditions</h3><p>Experience in a sector, security clearance and language are often listed apart from the skills.</p></div>
     </div>
     </details>
+    </div>
+
+    <aside class="side" id="live" aria-label="Your T so far">
+      <div class="panel">
+        <div class="step-h"><h2>Your T</h2><button class="info" type="button" data-tip="Depth counts as strong when none of your depth answers is &quot;I need help with it&quot; and at least one is &quot;I can guide others in it&quot;. Breadth counts as strong when none of the essential areas, or the areas asked for in every role type, is &quot;Not yet&quot;, and at least half of your breadth answers are the top answer. This is a guide, not a test." aria-label="How your shape is worked out">i</button></div>
+        <p class="small" id="tSub"></p>
+        <div class="tshape" id="tshape"></div>
+        <div class="legend"><span><i></i>Starting</span><span><i class="l1"></i>Growing</span><span><i class="l2"></i>Strong</span></div>
+        <div class="meters" id="meters"></div>
+        <p class="prog" id="prog"></p>
+        <div class="liveres" id="liveRes"></div>
+      </div>
+    </aside>
   </div>
+
+  <a class="mini" id="mini" href="#result" hidden aria-label="See your result"><span class="mt" id="miniT"></span><span class="mtxt" id="miniTxt"></span><span class="mgo">See result</span></a>
 
   <p class="small basis">Based on research into GRC job ads published between June and November 2026, across North America, the UK and Europe, the Gulf, India and Asia-Pacific. This is a first version, and the ratings will be updated as more job ads are read. No employer or job ad is named. The questions, shape descriptions, practice cases and habits are our own guidance.</p>
   <footer><span class="who"><i></i><a href="https://www.linkedin.com/in/harichand/" target="_blank" rel="noopener">Hari Chand</a></span><span>Draw Your T for GRC</span></footer>
@@ -509,6 +510,7 @@ let st;try{const s=JSON.parse(localStorage.getItem(KEY)||"null");st=s&&F[s.fam]&
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEEP)||"null");}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 const $=id=>document.getElementById(id);
+const DESK=window.matchMedia("(min-width:901px)");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rv=id=>st.r[id]||0;
 const has=id=>st.r[id]!==undefined;
@@ -586,7 +588,7 @@ function renderResult(){
   $("tshape").innerHTML=tH;$("tshape2").innerHTML=tH;$("tSub2").textContent=$("tSub").textContent;
   const mc=x=>`<i class="${!has(x.id)?"":rv(x.id)?"l"+rv(x.id):""}"></i>`;
   $("miniT").innerHTML=`<span class="mb">${c.br.map(mc).join("")}</span><span class="ms">${c.depth.map(mc).join("")}</span>`;
-  const pg=c.full?"Your shape: "+c.shape[0]:c.done+" of "+c.qs.length+" answered";$("prog").textContent=pg;$("miniTxt").textContent=pg;
+  const pg=c.full?"Your shape: "+c.shape[0]:c.done+" of "+c.qs.length+" answered";$("prog").textContent=pg;$("prog").hidden=c.full&&DESK.matches;document.querySelector(".side").classList.toggle("done",c.full);$("miniTxt").textContent=pg;
   $("meters").innerHTML=[["Depth",c.dp],["Breadth",c.bp]].map(([n,p])=>`<div class="meter"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.round(p*100)}%"></div></div></div>`).join("");
   $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
   ["keepBtn","postBtn","printBtn","imgBtn"].forEach(id=>$(id).disabled=!c.full);
@@ -654,13 +656,17 @@ $("postBtn").addEventListener("click",()=>{
   try{navigator.clipboard.writeText(t).then(()=>{ta.value=t;ta.hidden=false;$("status").textContent="Copied. Paste it into a LinkedIn post, and add your image if you saved one.";},()=>show("Select the text below and copy it."));}catch(e){show("Select the text below and copy it.");}
 });
 if(/LinkedInApp/i.test(navigator.userAgent))$("inapp").hidden=false;
+function place(desk){const t=desk?$("liveRes"):$("result");[$("shape"),$("cmp"),$("saveBox")].forEach(n=>t.appendChild(n));renderResult();}
+let printing=false;const onMq=()=>{if(!printing)place(DESK.matches);};
+DESK.addEventListener?DESK.addEventListener("change",onMq):DESK.addListener(onMq);
+window.addEventListener("beforeprint",()=>{printing=true;place(false);});window.addEventListener("afterprint",()=>{printing=false;place(DESK.matches);});
 if("IntersectionObserver" in window){
   let inSteps=false,inRes=false;
   const upd=()=>{const on=inSteps&&!inRes;$("mini").hidden=!on;document.body.classList.toggle("has-mini",on);};
   new IntersectionObserver(es=>{es.forEach(en=>{if(en.target.id==="result")inRes=en.isIntersecting;else inSteps=en.isIntersecting;});upd();},{threshold:0}).observe(document.querySelector(".steps"));
   new IntersectionObserver(es=>{inRes=es[0].isIntersecting;upd();},{threshold:0.05}).observe($("result"));
 }
-all();
+place(DESK.matches);all();
 
 }
 </script>

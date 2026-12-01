@@ -35,6 +35,9 @@ header{display:grid;gap:12px;max-width:820px}
 @media (max-width:640px){.tdef{grid-template-columns:minmax(0,1fr)}}
 .tbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 16px;display:grid;gap:6px;align-content:start}
 .tbox h3{font-size:16px;color:var(--accent-ink)}
+.one{display:grid;gap:6px}
+.one ul{margin:0;padding-left:22px;display:grid;gap:4px}
+.one b{color:var(--ink);font-weight:600}
 .tbox p{font-size:15px;color:var(--muted)}
 h1{font-size:clamp(36px,6vw,52px);font-weight:700;letter-spacing:-.02em}
 .lede{font-size:18px;color:var(--muted);max-width:62ch}
@@ -189,7 +192,7 @@ body.has-mini{padding-bottom:96px}
 @media print{
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--surface:#fff;--ink:#111827;--muted:#4B5563;--faint:#6B7280;--line:#D5DCDA;--accent:#0F6E66;--accent-ink:#0B544E;--accent-soft:#E3ECEA;--on-accent:#fff;color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header .lede,header .small,header .tdef,.step,.side,.mini,.btns,.export,.save,details.more,.note,.info,.tip,.status{display:none!important}
+header .lede,header .small,header .tdef,header .one,.step,.side,.mini,.btns,.export,.save,details.more,.note,.info,.tip,.status{display:none!important}
 #result{display:grid!important}
 .t2{display:grid!important}
 .after{max-width:none;margin-top:10px}
@@ -210,7 +213,8 @@ header .lede,header .small,header .tdef,.step,.side,.mini,.btns,.export,.save,de
       <div class="tbox"><h3>The vertical line is depth</h3><p>One area where you can handle the difficult question without looking it up. For example, IT audit, third-party risk, privacy or AI governance.</p></div>
       <div class="tbox"><h3>The horizontal line is breadth</h3><p>Enough working knowledge of the areas around you to understand the problem and talk to the people involved. For example, reading an architecture diagram, explaining a risk in cost and customer terms, or writing a finding the business owner accepts.</p></div>
     </div>
-    <p class="lede">Many people have only one of the two lines. Deep but narrow: the work is correct, but other teams cannot use it, so it rarely changes a decision. Broad but shallow: easy to work with, but with nothing to fall back on when an auditor or regulator asks a hard follow-up question.</p>
+    <div class="one"><p class="lede">Many people have only one of the two lines:</p>
+    <ul class="lede"><li><b>Deep but narrow:</b> you are an expert in your area, but you find it hard to follow what people from the related areas are saying.</li><li><b>Broad but shallow:</b> you work well with others, but you cannot answer the difficult questions in any one area.</li></ul></div>
     <p class="lede">Pick your area and your experience level, and answer a few short questions. You will see your T, how much employers ask for each skill at your level, and what to work on next.</p>
     <p class="small">The skills and labels are built from research into GRC job ads. It takes about three minutes, and nothing you enter leaves your device.</p>
     <p class="printonly kicker" id="printDate"></p>
@@ -308,7 +312,7 @@ header .lede,header .small,header .tdef,.step,.side,.mini,.btns,.export,.save,de
 
   <a class="mini" id="mini" href="#result" hidden aria-label="See your result"><span class="mt" id="miniT"></span><span class="mtxt" id="miniTxt"></span><span class="mgo">See result</span></a>
 
-  <p class="small basis">Based on research into GRC job ads published between June and November 2026, across North America, the UK and Europe, the Gulf, India and Asia-Pacific. This is a first version, and the ratings will be updated as more job ads are read. No employer or job ad is named. The questions, shape descriptions, practice cases and habits are our own guidance.</p>
+  <p class="small basis">Based on research into GRC job ads published between June and November 2026, across North America, the UK and Europe, the Gulf, India and Asia-Pacific. The experience levels here are close to, but not exactly, the levels used to group the job ads. This is a first version, and the ratings will be updated as more job ads are read. No employer or job ad is named. The questions, shape descriptions, practice cases and habits are our own guidance.</p>
   <footer><span class="who"><i></i><a href="https://www.linkedin.com/in/harichand/" target="_blank" rel="noopener">Hari Chand</a></span><span>Draw Your T for GRC</span></footer>
 </div>
 
@@ -347,7 +351,7 @@ const F={
       ["auto","Automation and AI in GRC work","Automation",{E:"R",M:"U",L:null},"R","Automate one repetitive GRC task, such as an evidence reminder or a report, with a simple script or an AI tool.",1]],
   fws:["ISO 27001","SOC 2","NIST"],certs:"This research did not measure certificates for this role.",
   scen:"Your ISO 27001 audit is in three weeks. Access review evidence is missing for two systems, and the system owner is on leave. What do you do first, and what do you tell the auditor?",
-  grow:"At mid level, job ads add GRC tools, third-party reviews and some automation. For lead roles, see GRC leadership.",flag:""},
+  grow:"At mid level, job ads add GRC tools, third-party reviews and some automation. For senior roles, see GRC leadership.",flag:""},
  cloud:{nm:"Cloud security compliance",about:"Keeping cloud systems compliant, for example under FedRAMP or NIST 800-53, with documentation and continuous monitoring.",
   core:["FedRAMP or NIST 800-53 compliance","Security documentation and continuous monitoring","Cloud platform security"],
   br:[["vuln","Vulnerability management and scan results","Vulnerabilities",{E:null,M:"I",L:null},"I","Read last month's vulnerability scan report for one system, and follow one critical finding until it is fixed."],
@@ -357,7 +361,7 @@ const F={
       ["prog","Programme management and executive reporting","Programmes",{E:null,M:"R",L:null},"U",H.proj,1]],
   fws:["FedRAMP","NIST 800-53"],certs:"This research did not measure certificates for this role.",
   scen:"A scan finds a critical vulnerability in a cloud system that is in your compliance scope, and the monthly report is due next week. What do you do first, and what goes in the report?",
-  grow:"Mid-level job ads are hands-on: scans, logging and access. The lead job ad we found adds programme management and executive reporting.",flag:"All the job ads we found for this role were FedRAMP roles in North America."},
+  grow:"Mid-level job ads are hands-on: scans, logging and access. The senior-level job ad we found adds programme management and executive reporting.",flag:"All the job ads we found for this role were FedRAMP roles in North America."},
  itgov:{nm:"IT governance",about:"How IT is directed and controlled: IT policies, IT decisions and IT controls.",
   core:["Using governance frameworks (COBIT, ITIL, ISO 27001)","Writing and managing IT policies","Supporting IT audits"],
   br:[["itil","IT service management (ITIL)","IT service",{E:null,M:null,L:null},"E",H.itil],
@@ -392,7 +396,7 @@ const F={
       ["bcm","Business continuity","Continuity",{E:"R",M:"I",L:null},"U",H.resil]],
   fws:["COSO ERM"],certs:"This research did not measure certificates for this role.",
   scen:"Two department heads rate the same risk very differently. One says low, the other says critical. Management wants one answer by Friday. How do you agree on the rating?",
-  grow:"Entry job ads focus on reports and rules. Mid ads add stakeholder influence, technology risk, projects, people management and analytics.",flag:""},
+  grow:"Junior-level job ads focus on reports and rules. Mid-level ads add stakeholder influence, technology risk, projects, people management and analytics.",flag:""},
  comp:{alias:"cyber",nm:"Compliance",about:"Making sure the organization meets the laws, regulations and standards that apply to it, and can prove it.",
   scen:"A new regulation will apply to you in six months, and nobody has read it yet. How do you find out what applies, who owns each part, and what to do first?",
   flag:"In the job ads we read, technology compliance roles asked for the same skills as cybersecurity GRC, so this area uses the same picture."},
@@ -407,7 +411,7 @@ const F={
       ["people","People management","People",{E:"R",M:null,L:null},"U",H.people,1]],
   fws:["GDPR","UK GDPR"],certs:"This research did not measure certificates for this role.",
   scen:"Marketing wants to reuse customer purchase data to train a recommendation model. No impact assessment exists and the launch is next month. Can it go ahead, and on what conditions?",
-  grow:"Entry job ads lean on privacy tools. Mid and lead ads add laws from several countries, the AI Act, contracts and managing a team.",flag:"All the job ads we found for this role were in the UK."},
+  grow:"Junior-level job ads lean on privacy tools. Mid and senior-level ads add laws from several countries, the AI Act, contracts and managing a team.",flag:"All the job ads we found for this role were in the UK."},
  ai:{nm:"AI governance",about:"Policies, risk checks and oversight for how the organization builds and uses AI.",
   core:["Writing AI policies and governance frameworks","AI use-case intake and risk ranking","Keeping an AI inventory","Applying the EU AI Act and NIST AI RMF"],
   br:[["priv","Privacy and data protection","Privacy",{E:null,M:"I",L:null},"I",H.priv],
@@ -425,9 +429,9 @@ const F={
       ["sql","SQL and database queries","SQL",{E:"I",M:"R",L:null},"U","Write five SQL queries on a free public dataset, and check one result by hand.",1],
       ["genai","Cloud and generative AI tools","GenAI tools",{E:"I",M:"R",L:null},"U","Use a free cloud or AI platform account to build one small generative AI app, and note how you would test it."],
       ["cyber","Cyber and technology models","Cyber models",{E:"R",M:"I",L:null},"U","Ask the security team which tools or models they rely on to score risk, and how they know those models work."]],
-  fws:["SR 26-2 (US model risk guidance)"],certs:"Advanced degrees (Master's or PhD) were often asked for at entry level.",
+  fws:["SR 26-2 (US model risk guidance)"],certs:"Advanced degrees (Master's or PhD) were often asked for at junior level.",
   scen:"A business team wants to launch a credit model that uses machine learning. Validation shows good accuracy overall but weaker results for one customer group. Do you approve it, and on what conditions?",
-  grow:"Entry roles want a strong data and coding base plus industry knowledge. Mid roles add wider model types, such as cyber models.",flag:"We found only a few job ads for this role, all in North America."},
+  grow:"Junior roles want a strong data and coding base plus industry knowledge. Mid roles add wider model types, such as cyber models.",flag:"We found only a few job ads for this role, all in North America."},
  eng:{nm:"GRC engineering",about:"Using code and automation to collect evidence and test controls.",
   core:["Scripting (Python, PowerShell or JavaScript)","Automated evidence collection and control testing","Compliance as code","At least one compliance framework"],
   br:[["api","APIs and system integration","APIs",{E:null,M:null,L:null},"E","Connect two tools you use through their APIs, for example to pull user lists into a spreadsheet."],
@@ -438,7 +442,7 @@ const F={
       ["sql","SQL and data queries","SQL",{E:null,M:null,L:null},"U","Write five SQL queries on your own control data, and check one result by hand.",1]],
   fws:[],fwNote:"The job ads asked for at least one compliance framework.",certs:"This research did not measure certificates for this role.",
   scen:"The auditor no longer accepts screenshots as evidence of multi-factor login. Design an automated check that proves it all the time, and decide what happens when it fails.",
-  grow:"Entry job ads mix light scripting with classic GRC work. Lead ads add infrastructure as code, CI/CD, AI-assisted tools and managing a team.",flag:"We found only a few job ads for this role, so treat this as a rough guide."},
+  grow:"Junior-level job ads mix light scripting with classic GRC work. Senior-level ads add infrastructure as code, CI/CD, AI-assisted tools and managing a team.",flag:"We found only a few job ads for this role, so treat this as a rough guide."},
  tprm:{nm:"Third-party risk",about:"Checking the risk that vendors and suppliers bring, before and after the contract.",
   core:["Vendor risk assessments and ranking","Reviewing SOC reports and other evidence","Tracking fixes with vendors"],
   br:[["tools","GRC and vendor risk platforms","Platforms",{E:null,M:"E",L:null},"I",H.tools],
@@ -459,7 +463,7 @@ const F={
       ["audit","Supporting audits and regulatory reviews","Audits",{E:null,M:"U",L:null},"I",H.audit,1]],
   fws:["ISO 22301","DORA","Local rules, for example NCEMA 7000 in the UAE"],certs:"This research did not measure certificates for this role.",
   scen:"The payment service was down for six hours. The impact analysis said two hours was the limit. Did the plan fail, the test, or the analysis itself?",
-  grow:"At mid level, third-party risk is part of almost every resilience job. The lead job ad we found adds crisis communication and advising senior leaders.",flag:"We found only a few job ads for this role, mostly in the UK."},
+  grow:"At mid level, third-party risk is part of almost every resilience job. The senior-level job ad we found adds crisis communication and advising senior leaders.",flag:"We found only a few job ads for this role, mostly in the UK."},
  aud:{nm:"IT audit",about:"Testing IT controls and reporting findings, sometimes alongside financial audits such as SOX.",
   core:["Testing IT general and application controls","Risk-based audit planning","Audit reporting"],
   br:[["sox","Financial audit and SOX","SOX",{E:null,M:null,L:null},"U",H.sox],
@@ -479,7 +483,7 @@ const F={
       ["agile","Agile and Scrum","Agile",{E:null,M:"I",L:null},"U","Join one sprint planning and one review, and note how work is broken down and agreed.",1]],
   fws:["The platform's risk, policy, audit and vendor modules"],certs:"A certificate for the platform was named in most of these job ads, usually as required.",
   scen:"Risk owners keep using spreadsheets instead of the new risk module. Find out why, and change the workflow so they use it.",
-  grow:"Entry job ads are mostly scripting and integrations. Mid and lead ads add framework and risk knowledge, programme management and design.",flag:""},
+  grow:"Junior-level job ads are mostly scripting and integrations. Mid and senior-level ads add framework and risk knowledge, programme management and design.",flag:""},
  lead:{nm:"GRC leadership",about:"Running a GRC team or function and reporting risk to senior management and the board.",
   core:["Owning and building the GRC programme","Cyber or technology risk management","Running audits and certifications","Policies and control frameworks"],
   br:[["priv","Privacy and data protection","Privacy",{E:null,M:null,L:"I"},"I",H.priv],
@@ -500,7 +504,7 @@ const SHARED=[
  {id:"s-stake",nm:"Working with other teams and stakeholders",short:"Stakeholders",habit:"Pick one team you rarely work with. Ask for 20 minutes to learn what they do and what worries them.",skill:1},
  {id:"s-comm",nm:"Writing and explaining clearly (reports, findings, risks)",short:"Clear writing",habit:"Take the last problem you reported in writing. Rewrite it so the reader understands it the first time. \"Access control is not effective\" becomes \"people who left the company can still log in.\"",skill:1}
 ];
-const LEVELS={E:"Entry (0 to 3 years)",M:"Mid (4 to 8 years)",L:"Lead (9+ years)"};
+const LEVELS={E:"Junior (0 to 5 years)",M:"Mid (6 to 10 years)",L:"Senior (more than 10 years)"};
 const IMP={E:["Essential",3],I:["Important",2],U:["Useful",1],S:["Asked for in every role type",3]};
 const DQ=["I need help with it","I can do it on my own","I can guide others in it"];
 const BQ=["Not yet","I know the basics","I can explain it to someone else"];

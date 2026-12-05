@@ -36,6 +36,17 @@ header{display:grid;gap:12px;max-width:820px}
 .tbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:14px 16px;display:grid;gap:6px;align-content:start}
 .tbox h3{font-size:16px;color:var(--accent-ink)}
 .one{display:grid;gap:6px}
+.upfront{display:grid;gap:8px}
+.shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sh{display:grid;justify-items:center;gap:4px;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 6px}
+.sh svg{color:var(--faint)}
+.sh.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.sh.on svg{color:var(--accent)}
+.shape .shapes{margin-top:6px;max-width:260px}
+.shape .sh{background:transparent;padding:6px}
+.shape .sh span{display:none}
+.shape .sh svg{width:22px;height:22px}
+.upfront .shapes{max-width:560px}
 .one ul{margin:0;padding-left:22px;display:grid;gap:4px}
 .one b{color:var(--ink);font-weight:600}
 .tbox p{font-size:15px;color:var(--muted)}
@@ -192,7 +203,7 @@ body.has-mini{padding-bottom:96px}
 @media print{
 :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--surface:#fff;--ink:#111827;--muted:#4B5563;--faint:#6B7280;--line:#D5DCDA;--accent:#0F6E66;--accent-ink:#0B544E;--accent-soft:#E3ECEA;--on-accent:#fff;color-scheme:light}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header .lede,header .small,header .tdef,header .one,.step,.side,.mini,.btns,.export,.save,details.more,.note,.info,.tip,.status{display:none!important}
+header .lede,header .small,header .tdef,header .one,header .upfront,.step,.side,.mini,.btns,.export,.save,details.more,.note,.info,.tip,.status{display:none!important}
 #result{display:grid!important}
 .t2{display:grid!important}
 .after{max-width:none;margin-top:10px}
@@ -216,6 +227,7 @@ header .lede,header .small,header .tdef,header .one,.step,.side,.mini,.btns,.exp
     <div class="one"><p class="lede">Many people have only one of the two lines:</p>
     <ul class="lede"><li><b>Deep but narrow:</b> you are an expert in your area, but you find it hard to follow what people from the related areas are saying.</li><li><b>Broad but shallow:</b> you work well with others, but you cannot answer the difficult questions in any one area.</li></ul></div>
     <p class="lede">Pick your area and your experience level, and answer a few short questions. You will see your T, how much employers ask for each skill at your level, and what to work on next.</p>
+    <div class="upfront"><p class="small">Your result will be one of four shapes:</p><div id="shapesUp"></div></div>
     <p class="small">The skills and labels are built from research into GRC job ads. It takes about three minutes, and nothing you enter leaves your device.</p>
     <p class="printonly kicker" id="printDate"></p>
   </header>
@@ -238,7 +250,7 @@ header .lede,header .small,header .tdef,header .one,.step,.side,.mini,.btns,.exp
 
       <section class="step" aria-labelledby="h3s">
         <div class="step-h"><h2 id="h3s"><span>3</span>Your breadth</h2><button class="info" type="button" data-tip="Breadth means you know enough about the areas around you to understand the problem and talk to the people involved." aria-label="What breadth means">i</button></div>
-        <div class="badge-row"><p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level.</p><button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Asked for in every role type: every type of GRC role we studied asks for it. Where we found few job ads at your level, the labels use all levels." aria-label="What the labels mean">i</button></div>
+        <p class="hint">How comfortable are you with each of these? The label shows how much employers ask for it at your level. <button class="info" type="button" data-tip="Essential: most job ads for this role at your level ask for it. Important: many ask for it. Useful: some ask for it. Asked for in every role type: every type of GRC role we studied asks for it." aria-label="What the labels mean">i</button></p>
         <div id="breadthQs"></div>
         <div class="btns"><a class="b solid m-only" href="#result">See my result</a><a class="b solid d-only" href="#nx">See what to do next</a><button class="b" id="clearBtn" type="button">Clear my answers</button></div>
       </section>
@@ -312,7 +324,7 @@ header .lede,header .small,header .tdef,header .one,.step,.side,.mini,.btns,.exp
 
   <a class="mini" id="mini" href="#result" hidden aria-label="See your result"><span class="mt" id="miniT"></span><span class="mtxt" id="miniTxt"></span><span class="mgo">See result</span></a>
 
-  <p class="small basis">Based on research into GRC job ads published between June and November 2026, across North America, the UK and Europe, the Gulf, India and Asia-Pacific. The experience levels here are close to, but not exactly, the levels used to group the job ads. This is a first version, and the ratings will be updated as more job ads are read. No employer or job ad is named. The questions, shape descriptions, practice cases and habits are our own guidance.</p>
+  <p class="small basis">Based on research into GRC job ads published between June and November 2026, across North America, the UK and Europe, the Gulf, India and Asia-Pacific. The experience levels here are close to, but not exactly, the levels used to group the job ads. Where we found few job ads for a role or level, the ratings draw on all the job ads for that role. This is a first version, and the ratings will be updated as more job ads are read. No employer or job ad is named. The questions, shape descriptions, practice cases and habits are our own guidance.</p>
   <footer><span class="who"><i></i><a href="https://www.linkedin.com/in/harichand/" target="_blank" rel="noopener">Hari Chand</a></span><span>Draw Your T for GRC</span></footer>
 </div>
 
@@ -516,6 +528,9 @@ const SHAPES={
  broad:["Broad, building depth","You work well with others and see the whole picture. But when an auditor or regulator asks a difficult question, you need one area you know deeply."],
  form:["Still forming","Both take years, and that is normal. Start with one area to go deep in and one habit from the list below."]
 };
+const SHAPE_ICON={t:'<rect x="2" y="3" width="28" height="6" rx="2"/><rect x="13" y="9" width="6" height="20" rx="2"/>',deep:'<rect x="13" y="3" width="6" height="26" rx="2"/>',broad:'<rect x="2" y="13" width="28" height="6" rx="2"/>',form:'<rect x="11" y="13" width="10" height="6" rx="2"/>'};
+const shapeIcon=k=>`<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="currentColor">${SHAPE_ICON[k]}</svg>`;
+const shapesRow=on=>`<div class="shapes">${["t","deep","broad","form"].map(k=>`<span class="sh${on===k?" on":""}" title="${SHAPES[k][0]}">${shapeIcon(k)}<span>${SHAPES[k][0]}</span></span>`).join("")}</div>`;
 const KEY="drawyourt-v6",KEEP="drawyourt-saved-v2",MAXB=7;
 const EX={fam:"cyber",level:"M",r:{}};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -564,7 +579,7 @@ function qHTML(x,opts){
 function renderTop(){
   $("fams").innerHTML=ORDER.map(k=>`<div class="fam ${k===st.fam?"on":""}"><button type="button" class="pick" data-k="${k}" aria-pressed="${k===st.fam}">${esc(F[k].nm)}</button><button type="button" class="info" data-tip="${esc(F[k].about)}" aria-label="About ${esc(F[k].nm)}">i</button></div>`).join("");
   $("fams").querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{if(st.fam!==b.dataset.k){const keep={};SHARED.forEach(x=>{if(has(x.id))keep[x.id]=st.r[x.id];});st.fam=b.dataset.k;st.r=keep;}touch();all();}));
-  const fl=role(st.fam).flag;$("famFlag").textContent=fl||"";$("famFlag").hidden=!fl;
+  $("famFlag").hidden=true;
   $("levels").innerHTML=Object.keys(LEVELS).map(k=>`<input type="radio" id="lv-${k}" name="lv" value="${k}" ${k===st.level?"checked":""}><label for="lv-${k}">${LEVELS[k]}</label>`).join("");
   $("levels").querySelectorAll("input").forEach(r=>r.addEventListener("change",()=>{st.level=r.value;touch();renderLvlNote();renderQs();renderResult();}));
   renderLvlNote();
@@ -572,9 +587,8 @@ function renderTop(){
 function renderLvlNote(){
   const f=role(st.fam),anyLv=lv=>f.br.some(b=>b[3][lv]);
   let t="";
-  if(st.fam==="lead"&&st.level!=="L")t="GRC leadership job ads asked for at least 7 years of experience. If you are earlier in your career, use this to plan ahead.";
-  else if(!["E","M","L"].some(anyLv))t="We found too few job ads for this role to rate it by level, so the labels below use all levels.";
-  else if(!anyLv(st.level))t="We found no or too few job ads for this role at this level, so the labels below use all levels.";
+  if(st.fam==="lead"&&st.level==="E")t="GRC leadership job ads asked for at least 7 years of experience. Use this to plan ahead.";
+  else if(st.fam==="lead"&&st.level==="M")t="GRC leadership job ads asked for 7 to 15 or more years of experience.";
   $("lvlNote").textContent=t;$("lvlNote").hidden=!t;
 }
 function renderQs(){
@@ -591,7 +605,7 @@ const shapeKey=(d,b)=>d&&b?"t":d?"deep":b?"broad":"form";
 function current(){
   const {depth,br}=lists(),qs=depth.concat(br),done=qs.filter(x=>has(x.id)).length;
   const dp=pct(depth),bp=pct(br);
-  return {depth,br,qs,done,full:done===qs.length,dp,bp,deep:deepOK(depth),shape:SHAPES[shapeKey(deepOK(depth),broadOK(br))]};
+  return {depth,br,qs,done,full:done===qs.length,dp,bp,deep:deepOK(depth),key:shapeKey(deepOK(depth),broadOK(br)),shape:SHAPES[shapeKey(deepOK(depth),broadOK(br))]};
 }
 function lowHabits(br){return br.map((x,i)=>({x,i,v:rv(x.id)})).filter(o=>has(o.x.id)&&o.v<2).sort((a,b)=>W(b.x)-W(a.x)||a.v-b.v||a.i-b.i).slice(0,3);}
 function renderResult(){
@@ -602,18 +616,18 @@ function renderResult(){
   $("tshape").innerHTML=tH;$("tshape2").innerHTML=tH;$("tSub2").textContent=$("tSub").textContent;
   const mc=x=>`<i class="${!has(x.id)?"":rv(x.id)?"l"+rv(x.id):""}"></i>`;
   $("miniT").innerHTML=`<span class="mb">${c.br.map(mc).join("")}</span><span class="ms">${c.depth.map(mc).join("")}</span>`;
-  const pg=c.full?"Your shape: "+c.shape[0]:c.done+" of "+c.qs.length+" answered";$("prog").textContent=pg;$("prog").hidden=c.full&&DESK.matches;document.querySelector(".side").classList.toggle("done",c.full);$("miniTxt").textContent=pg;
+  const pg=c.full?"Your shape: "+c.shape[0]:c.done+" of "+c.qs.length+" answered";$("prog").textContent=pg;$("prog").hidden=true;$("saveBox").hidden=!c.full;document.querySelector(".side").classList.toggle("done",c.full);$("miniTxt").textContent=pg;
   $("meters").innerHTML=[["Depth",c.dp],["Breadth",c.bp]].map(([n,p])=>`<div class="meter"><span>${n}</span><div class="track"><div class="fill" style="width:${Math.round(p*100)}%"></div></div></div>`).join("");
-  $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
+  $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>${shapesRow(c.key)}`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
   ["keepBtn","postBtn","printBtn","imgBtn"].forEach(id=>$(id).disabled=!c.full);
   $("export").hidden=true;$("postArea").hidden=true;
-  $("depthIntro").textContent=c.full&&c.deep?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
+  $("depthIntro").textContent=c.full&&c.key==="t"?`You have a strong T in ${f.nm}. Your next step is to build a second deep area, ideally one close to this one. Keep this area up to date as you do.`:c.full&&c.deep?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
   $("fws").innerHTML=f.fwNote?`<p>${esc(f.fwNote)}</p>`:f.fws.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   const noCert=f.certs==="This research did not measure certificates for this role.";$("certs").textContent=noCert?"":f.certs;$("certs").hidden=noCert;$("certsH").hidden=noCert;
   $("scen").textContent=f.scen;
   $("grow").textContent=f.grow;
   const low=lowHabits(c.br);
-  $("habits").innerHTML=low.length?low.map(o=>`<li><b>${esc(o.x.short)}</b> <span class="badge ${o.x.imp==="S"?"E":o.x.imp}">${IMP[o.x.imp][0]}</span><br>${esc(o.x.habit)}</li>`).join(""):(c.full?`<li>Your breadth is strong in every area employers ask for. Keep reading other teams' incident reports so it stays up to date.</li>`:`<li>Answer the breadth questions to see which habits to start with.</li>`);
+  $("habits").innerHTML=low.length?low.map(o=>`<li><b>${esc(o.x.short)}</b> <span class="badge ${o.x.imp==="S"?"E":o.x.imp}">${IMP[o.x.imp][0]}</span><br>${esc(o.x.habit)}</li>`).join(""):(c.full?`<li>Your breadth is strong in every area listed here. To keep growing, pick a second area to go deep in, such as one of the areas above that you use most in your work.</li>`:`<li>Answer the breadth questions to see which habits to start with.</li>`);
   renderCompare();
 }
 function renderCompare(){
@@ -659,7 +673,7 @@ async function makeImage(){
   $("tImg").src=cv.toDataURL("image/png");$("export").hidden=false;
 }
 function touch(){save();$("status").textContent="";}
-function all(){renderTop();renderQs();renderResult();}
+function all(){$("shapesUp").innerHTML=shapesRow("");renderTop();renderQs();renderResult();}
 $("clearBtn").addEventListener("click",()=>{st.r={};touch();all();});
 $("keepBtn").addEventListener("click",()=>keep());
 $("imgBtn").addEventListener("click",()=>{makeImage().then(()=>keep("Image ready below. Your result is also saved on this device.")).catch(()=>{$("status").textContent="The image could not be made in this browser. Try Print or save as PDF.";});});

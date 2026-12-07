@@ -255,7 +255,7 @@ h2{color:var(--navy);font-weight:700}
 /* steps */
 .step,.card,.panel{border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,38,59,.04),0 14px 34px -26px rgba(20,38,59,.28);border-radius:16px}
 .step-h h2 span{font-family:var(--display);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:18px;margin-right:10px;vertical-align:middle}
-#fams.fams{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#fams.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .fgroup{display:grid;gap:8px}
 .fg-h{font-size:13px;font-weight:600;color:var(--faint);margin:0}
 .fg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
@@ -624,7 +624,6 @@ const F={
   scen:"The board asks one question: are we compliant? You have three frameworks in scope and one high-risk audit finding open. Write the one-page answer.",
   grow:"Leadership job ads spread across many areas: people, board reporting, strategy, and using AI and automation to run GRC.",flag:""}
 };
-const GROUPS=[["Security and IT",["cyber","comp","cloud","itgov","eng","tool"]],["Risk and resilience",["tr","risk","tprm","bcr"]],["Privacy and AI",["priv","ai","airisk"]],["Assurance and leadership",["aud","lead"]]];
 const ORDER=["cyber","comp","cloud","itgov","tr","risk","priv","ai","airisk","eng","tprm","bcr","aud","tool","lead"];
 const SHARED=[
  {id:"s-stake",nm:"Working with other teams and stakeholders",short:"Stakeholders",habit:"Pick one team you rarely work with. Ask for 20 minutes to learn what they do and what worries them.",skill:1},
@@ -637,7 +636,7 @@ const BQ=["Not yet","I know the basics","I can explain it to someone else"];
 const SQ=["Not yet","With some help","Yes, on my own"];
 const LV=["Starting","Growing","Strong"];
 const SHAPES={
- t:["T-shaped","You know one area deeply and enough of the areas around it. Keep building both, and start your CV with one result from your deep area."],
+ t:["T-shaped","You know one area deeply and enough of the areas around it. Your next target is a Pi shape (π): deep in two areas, with breadth across both. Later, some professionals grow a comb shape, with deep expertise in several areas."],
  deep:["Deep, building breadth","Your work is likely correct, but other people may not see why it matters. Breadth helps them understand your findings and act on them."],
  broad:["Broad, building depth","You work well with others and see the whole picture. But when an auditor or regulator asks a difficult question, you need one area you know deeply."],
  form:["Still forming","Both take years, and that is normal. Start with one area to go deep in and one habit from the list below."]
@@ -692,7 +691,7 @@ function qHTML(x,opts){
 }
 function renderTop(){
   const famBtn=k=>`<div class="fam ${k===st.fam?"on":""}"><button type="button" class="pick" data-k="${k}" aria-pressed="${k===st.fam}">${esc(F[k].nm)}</button><button type="button" class="info" data-tip="${esc(F[k].about)}" aria-label="About ${esc(F[k].nm)}">i</button></div>`;
-  $("fams").innerHTML=GROUPS.map(g=>`<div class="fgroup"><p class="fg-h">${g[0]}</p><div class="fg-list">${g[1].map(famBtn).join("")}</div></div>`).join("");
+  $("fams").innerHTML=ORDER.map(famBtn).join("");
   $("fams").querySelectorAll(".pick").forEach(b=>b.addEventListener("click",()=>{if(st.fam!==b.dataset.k){const keep={};SHARED.forEach(x=>{if(has(x.id))keep[x.id]=st.r[x.id];});st.fam=b.dataset.k;st.r=keep;}touch();all();}));
   $("famFlag").hidden=true;
   $("levels").innerHTML=Object.keys(LEVELS).map(k=>`<input type="radio" id="lv-${k}" name="lv" value="${k}" ${k===st.level?"checked":""}><label for="lv-${k}">${LEVELS[k]}</label>`).join("");
@@ -737,13 +736,13 @@ function renderResult(){
   $("shape").innerHTML=c.full?`<span class="small">Your shape today</span><b>${esc(c.shape[0])}</b><p>${esc(c.shape[1])}</p>${shapesRow(c.key)}`:`<span class="small">Your shape today</span><b>${c.done} of ${c.qs.length} answered</b><p>Answer every question to see your shape and save your result.</p>`;
   ["keepBtn","postBtn","printBtn","imgBtn"].forEach(id=>$(id).disabled=!c.full);
   $("export").hidden=true;$("postArea").hidden=true;
-  $("depthIntro").textContent=c.full&&c.key==="t"?`You have a strong T in ${f.nm}. Your next step is to build a second deep area, ideally one close to this one. Keep this area up to date as you do.`:c.full&&c.deep?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
+  $("depthIntro").textContent=c.full&&c.key==="t"?`You have a strong T in ${f.nm}. To move toward a Pi shape, pick a second area to go deep in, ideally one close to this one, and keep this area up to date as you do. After that, some professionals keep adding deep areas, which is called a comb shape.`:c.full&&c.deep?`You already know ${f.nm} well. Keep it up to date, and show it with one result on your CV.`:`Read a few job ads for ${f.nm} roles and check what employers expect. Here is what the job ads we studied asked for.`;
   $("fws").innerHTML=f.fwNote?`<p>${esc(f.fwNote)}</p>`:f.fws.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   const noCert=f.certs==="This research did not measure certificates for this role.";$("certs").textContent=noCert?"":f.certs;$("certs").hidden=noCert;$("certsH").hidden=noCert;
   $("scen").textContent=f.scen;
   $("grow").textContent=f.grow;
   const low=lowHabits(c.br);
-  $("habits").innerHTML=low.length?low.map(o=>`<li><b>${esc(o.x.short)}</b> <span class="badge ${o.x.imp==="S"?"E":o.x.imp}">${IMP[o.x.imp][0]}</span><br>${esc(o.x.habit)}</li>`).join(""):(c.full?`<li>Your breadth is strong in every area listed here. To keep growing, pick a second area to go deep in, such as one of the areas above that you use most in your work.</li>`:`<li>Answer the breadth questions to see which habits to start with.</li>`);
+  $("habits").innerHTML=low.length?low.map(o=>`<li><b>${esc(o.x.short)}</b> <span class="badge ${o.x.imp==="S"?"E":o.x.imp}">${IMP[o.x.imp][0]}</span><br>${esc(o.x.habit)}</li>`).join(""):(c.full?`<li>Your breadth is strong in every area listed here. To keep growing toward a Pi shape, pick one of these areas that you use most in your work and start going deep in it.</li>`:`<li>Answer the breadth questions to see which habits to start with.</li>`);
   renderCompare();
 }
 

@@ -274,6 +274,8 @@ h2{color:var(--navy);font-weight:700}
 .q .opts input[value="0"]:checked+label{background:var(--mint);color:var(--navy)}
 .q .opts input[value="1"]:checked+label{background:#3FA79B;color:#fff}
 .q .opts input[value="2"]:checked+label{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q .opts input[value="1"]:checked+label,:root:not([data-theme="light"]) .q .opts input[value="2"]:checked+label{color:#0B1716}}
+:root[data-theme="dark"] .q .opts input:checked+label{color:#0B1716}
 @media (max-width:640px){.q .opts{display:grid;width:100%}.q .opts label{padding:8px 6px;font-size:13px}}
 .badge{animation:fadein .4s both}
 /* T cells */
